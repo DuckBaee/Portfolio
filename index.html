@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Han JongHun | Gameplay Programmer Portfolio</title>
+    <meta
+      name="description"
+      content="Game Feel에 집중하는 게임플레이 프로그래머 한종훈의 회사 지원용 웹 포트폴리오"
+    />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scroll-progress" data-progress aria-hidden="true"></div>
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="Han JongHun portfolio home">HJH</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#projects" data-nav-link>Projects</a>
+        <a href="#worklog" data-nav-link>Work Log</a>
+        <a href="#implementation" data-nav-link>Implementation</a>
+        <a href="#media" data-nav-link>Media</a>
+        <a href="#skills" data-nav-link>Skills</a>
+        <a href="#contact" data-nav-link>Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero resume-hero">
+        <div class="hero-content" data-reveal>
+          <p class="eyebrow">Gameplay Programmer Portfolio</p>
+          <h1>Game Feel을 설계하는<br />한종훈입니다.</h1>
+          <p class="hero-lead">
+            Unity 기반 캐릭터 액션과 카메라 피드백을 구현합니다.<br />
+            플레이어가 손끝으로 느끼는 반응을 가장 중요하게 봅니다.
+          </p>
+          <div class="hero-actions" aria-label="Portfolio links">
+            <a class="button primary" href="#projects">프로젝트 보기</a>
+            <a class="button secondary" href="#media">영상 보기</a>
+          </div>
+        </div>
+
+        <aside class="hero-profile" aria-label="Profile summary" data-reveal>
+          <div class="profile-card">
+            <span>Candidate</span>
+            <strong>Han JongHun</strong>
+            <p>청강문화산업대학교 게임 콘텐츠 스쿨 / 프로그래밍 전공</p>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <span>Main Stack</span>
+              <strong>Unity / C#</strong>
+            </div>
+            <div>
+              <span>Focus</span>
+              <strong>Character, Camera, Feedback</strong>
+            </div>
+            <div>
+              <span>Recent Project</span>
+              <strong>DISTORIA completed in 2025.11</strong>
+            </div>
+          </div>
+          <div class="project-radar" aria-label="Featured project list">
+            <a href="#projects"><span>01</span>DISTORIA</a>
+            <a href="#projects"><span>02</span>DODODOIT!</a>
+            <a href="#projects"><span>03</span>AR AutoBattler</a>
+            <a href="#projects"><span>04</span>Network R&amp;D</a>
+          </div>
+        </aside>
+      </section>
+
+      <section class="intro section" data-section="intro">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Candidate Profile</p>
+          <h2>플레이 감각을 코드로 조율하는 프로그래머</h2>
+        </div>
+        <div class="intro-grid" data-reveal>
+          <p>
+            로프 액션, FPS 반동, AR 게임 사이클, 네트워크 R&D를 경험했습니다.<br />
+            입력과 피드백이 맞물리는 순간을 코드로 조율합니다.
+          </p>
+          <ul class="focus-list">
+            <li>상태 기반 캐릭터 액션과 입력 조건 설계</li>
+            <li>Cinemachine, 카메라 쉐이크, 반동 커브를 활용한 체감형 연출</li>
+            <li>팀 개발 일정 관리, 개발 파이프라인 정리, 협업용 툴 제작</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="projects" class="projects section" data-section="projects">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Selected Projects</p>
+          <h2>지원용 핵심 프로젝트</h2>
+        </div>
+
+        <article class="project feature interactive-card" data-reveal data-tilt>
+          <div class="project-media">
+            <img src="assets/p03_02_Image70.jpg" alt="DODODOIT rope action gameplay" />
+          </div>
+          <div class="project-copy">
+            <div class="project-meta">
+              <span>2024.09 - 2024.11</span>
+              <span>Technical Director / Client Programmer</span>
+            </div>
+            <h3>DODODOIT!</h3>
+            <div class="project-tags" aria-label="DODODOIT technology stack">
+              <span>Unity</span>
+              <span>C#</span>
+              <span>Cinemachine</span>
+              <span>StateMachine</span>
+              <span>LineRenderer</span>
+              <span>FMOD</span>
+            </div>
+            <p>
+              로프 스윙 러닝 액션 게임입니다.<br />
+              그랩, 체공, 카메라 블렌딩을 연결해 속도감 있는 이동을 구현했습니다.
+            </p>
+            <dl class="impact-list">
+              <div>
+                <dt>핵심 구현</dt>
+                <dd>Overlap Sphere 기반 그랩 탐지와 StateMachine 연동을 구현했습니다.</dd>
+              </div>
+              <div>
+                <dt>연출 개선</dt>
+                <dd>LineRenderer 로프 모션과 Cinemachine 블렌딩으로 액션감을 강화했습니다.</dd>
+              </div>
+              <div>
+                <dt>협업 기여</dt>
+                <dd>개발 파이프라인, 일정 관리, 컷씬/사운드/애니메이션 연동을 담당했습니다.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="project reverse interactive-card" data-reveal data-tilt>
+          <div class="project-media">
+            <img src="assets/distoria_16_9.png" alt="DISTORIA key visual" />
+          </div>
+          <div class="project-copy">
+            <div class="project-meta">
+              <span>2025.03 - 2025.11</span>
+              <span>Project Manager / Client Programmer</span>
+              <span>STOVE Indie Released</span>
+            </div>
+            <h3>DISTORIA</h3>
+            <div class="project-tags" aria-label="DISTORIA technology stack">
+              <span>Unity</span>
+              <span>C#</span>
+              <span>FMOD</span>
+              <span>DoTween</span>
+              <span>ScriptableObject</span>
+              <span>AnimationCurve</span>
+            </div>
+            <p>
+              로그라이크 FPS 졸업 프로젝트입니다.<br />
+              STOVE Indie에 출시된 작품이며, 플레이어 액션과 피드백 구현을 담당했습니다.
+            </p>
+            <div class="project-links">
+              <a href="https://store.onstove.com/games/102916" target="_blank" rel="noreferrer">
+                STOVE Indie
+              </a>
+            </div>
+            <dl class="impact-list">
+              <div>
+                <dt>액션 시스템</dt>
+                <dd>ActionBase로 실행 조건, 블로킹, 등록/해제 흐름을 분리했습니다.</dd>
+              </div>
+              <div>
+                <dt>총기 반동과 카메라 피드백</dt>
+                <dd>KICK, AnimationCurve, Noise, SpringDamping을 조합해 총기별 절차적 반동을 설계했습니다.</dd>
+              </div>
+              <div>
+                <dt>사운드/개발 편의</dt>
+                <dd>FMOD 재생 구조와 테스트용 치트 GUI를 제작해 개발 효율을 높였습니다.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <div class="project-grid">
+          <article class="project-mini interactive-card" data-reveal data-tilt>
+            <img src="assets/p35_01_Image199.jpg" alt="AR AutoBattler gameplay" />
+            <div>
+              <div class="project-meta">
+                <span>2024.10 - 2024.11</span>
+                <span>Personal R&amp;D</span>
+              </div>
+              <h3>AR AutoBattler</h3>
+              <div class="project-tags compact" aria-label="AR AutoBattler technology stack">
+                <span>Unity</span>
+                <span>AR Foundation</span>
+                <span>Behaviour Tree</span>
+                <span>Android</span>
+              </div>
+              <p>
+                AR Foundation 기반 오토배틀러입니다.<br />
+                표면 탐지, 게임 사이클, Behaviour Tree 기반 AI를 구현했습니다.
+              </p>
+            </div>
+          </article>
+
+          <article class="project-mini interactive-card" data-reveal data-tilt>
+            <img src="assets/p41_01_Image228.jpg" alt="Network R&D gameplay synchronization test" />
+            <div>
+              <div class="project-meta">
+                <span>2024.05 - 2024.06</span>
+                <span>Personal R&amp;D</span>
+              </div>
+              <h3>Network R&amp;D</h3>
+              <div class="project-tags compact" aria-label="Network R&D technology stack">
+                <span>C#</span>
+                <span>.NET 8</span>
+                <span>IOCP</span>
+                <span>Unity</span>
+                <span>NavMesh</span>
+              </div>
+              <p>
+                데디케이트 서버 채팅 및 위치 동기화 R&D입니다.<br />
+                브로드캐스팅, 접속 관리, SocketAsyncEventArgs 풀링을 실험했습니다.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="worklog" class="worklog section" data-section="worklog">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Project Work Log</p>
+          <h2>프로젝트별 담당 작업과 시행착오</h2>
+        </div>
+
+        <div class="worklog-list" data-reveal>
+          <article class="worklog-card">
+            <div class="worklog-title">
+              <strong>Project 01</strong>
+              <span>2025.03 - 2025.11</span>
+              <h3>DISTORIA</h3>
+              <p>로그라이크 FPS 졸업 프로젝트</p>
+              <ul class="role-points" aria-label="DISTORIA contribution summary">
+                <li>PM / Client Programmer</li>
+                <li>플레이어 액션, 반동, 사운드 이식</li>
+                <li>STOVE Indie 출시</li>
+              </ul>
+              <a class="store-link" href="https://store.onstove.com/games/102916" target="_blank" rel="noreferrer">
+                STOVE Indie 출시 페이지
+              </a>
+            </div>
+            <div class="worklog-content">
+              <section>
+                <h4>담당한 작업</h4>
+                <p>
+                  플레이어 이동 프로토타입, 절차적 생성 반동 시스템,
+                  카메라 bobbing, FMOD 사운드 이식을 담당했습니다.
+                </p>
+              </section>
+              <section>
+                <h4>시행착오</h4>
+                <p>
+                  반동이 커브를 그대로 따라가며 선형적으로 보이는 문제가 있었습니다.
+                  KICK, Curve, Noise, SpringDamping을 분리해 발사와 복귀감을 조정했습니다.
+                </p>
+              </section>
+              <section>
+                <h4>정리</h4>
+                <p>
+                  플레이 감각뿐 아니라 사운드, 그래픽 옵션, 빌드 품질까지
+                  출시 직전 폴리싱 흐름을 함께 경험한 프로젝트입니다.
+                </p>
+              </section>
+            </div>
+          </article>
+
+          <article class="worklog-card">
+            <div class="worklog-title">
+              <strong>Project 02</strong>
+              <span>2024.09 - 2024.12</span>
+              <h3>DODODOIT!</h3>
+              <p>로프 스윙 러닝 액션 게임</p>
+              <ul class="role-points" aria-label="DODODOIT contribution summary">
+                <li>Technical Director / Client Programmer</li>
+                <li>로프 액션, 카메라, 컷씬/사운드 연동</li>
+                <li>팀 개발 파이프라인 관리</li>
+              </ul>
+            </div>
+            <div class="worklog-content">
+              <section>
+                <h4>담당한 작업</h4>
+                <p>
+                  로프 액션 구조, LineRenderer 연출, 로프 포인트 판정,
+                  카메라 폴리싱, 컷씬/로딩/UI, FMOD 사운드 적용을 진행했습니다.
+                </p>
+              </section>
+              <section>
+                <h4>시행착오</h4>
+                <p>
+                  레벨이 회전하거나 커브를 도는 구간에서 로프 방향과 캐릭터 방향이 어긋났습니다.
+                  로프 포인트, 상태 전환, 카메라 충돌 처리를 반복적으로 수정했습니다.
+                </p>
+              </section>
+              <section>
+                <h4>정리</h4>
+                <p>
+                  액션 구현 이후에도 카메라, 이펙트, 사운드, 튜토리얼까지 연결해야
+                  실제 게임 느낌이 완성된다는 점을 배웠습니다.
+                </p>
+              </section>
+            </div>
+          </article>
+
+          <article class="worklog-card">
+            <div class="worklog-title">
+              <strong>Project 03</strong>
+              <span>2024.05 - 2024.06</span>
+              <h3>Network R&amp;D</h3>
+              <p>IOCP-Chat-Server / Unity 채팅 테스트</p>
+              <ul class="role-points" aria-label="Network R&D contribution summary">
+                <li>개인/소규모 R&D</li>
+                <li>IOCP 서버 로직, Unity 클라이언트</li>
+                <li>NavMesh 기반 위치 동기화</li>
+              </ul>
+            </div>
+            <div class="worklog-content">
+              <section>
+                <h4>담당한 작업</h4>
+                <p>
+                  IOCP 채팅 서버 로직과 Unity 클라이언트 NetworkManager를 구성했습니다.
+                  NavMesh 기반 위치 동기화와 서버 접속 테스트 환경을 함께 정리했습니다.
+                </p>
+              </section>
+              <section>
+                <h4>시행착오</h4>
+                <p>
+                  서버 로직을 완성해가는 과정에서 클라이언트 표시와 메시지 흐름을 반복 수정했습니다.
+                  원격 플레이어 이동을 NavMesh로 보정하며 동기화 흐름을 점검했습니다.
+                </p>
+              </section>
+              <section>
+                <h4>정리</h4>
+                <p>
+                  서버 프로그램과 Unity 클라이언트를 함께 다루며,
+                  송수신 구조와 클라이언트 위치 보정이 함께 설계되어야 함을 배웠습니다.
+                </p>
+              </section>
+            </div>
+          </article>
+
+          <article class="worklog-card">
+            <div class="worklog-title">
+              <strong>Project 04</strong>
+              <span>2024.10 - 2024.11</span>
+              <h3>AR AutoBattler</h3>
+              <p>AR Foundation 개인 연구 프로젝트</p>
+              <ul class="role-points" aria-label="AR AutoBattler contribution summary">
+                <li>개인 연구 프로젝트</li>
+                <li>AR 표면 탐지, 게임 사이클</li>
+                <li>Behaviour Tree 기반 AI</li>
+              </ul>
+            </div>
+            <div class="worklog-content">
+              <section>
+                <h4>담당한 작업</h4>
+                <p>
+                  AR Foundation 표면 탐지, 오토배틀러 전투 사이클,
+                  Unity 6 Behaviour Tree 기반 캐릭터 AI를 구현했습니다.
+                </p>
+              </section>
+              <section>
+                <h4>시행착오</h4>
+                <p>
+                  모바일 환경에서는 PC보다 디버깅과 최적화 확인 비용이 컸습니다.
+                  Android Logcat과 Profiler를 함께 보며 AR 배치와 전투 흐름을 점검했습니다.
+                </p>
+              </section>
+              <section>
+                <h4>정리</h4>
+                <p>
+                  AR 기능을 단순히 붙이는 것이 아니라, 장르 규칙과 UI,
+                  AI 판단 흐름 안에 녹여내는 연습이 된 프로젝트입니다.
+                </p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="implementation" class="implementation section" data-section="implementation">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Implementation Notes</p>
+          <h2>담당 파트와 구현 방식</h2>
+        </div>
+
+        <div class="part-stack" data-reveal>
+          <article class="part-card">
+            <div class="implementation-head">
+              <span>Part 01 / DISTORIA</span>
+              <h3>Player Action System</h3>
+            </div>
+            <div class="part-body">
+              <div>
+                <p>
+                  이동, 대쉬, 공격 같은 액션을 컴포넌트 단위로 분리했습니다.<br />
+                  실행 조건과 블로킹 조건은 공통 구조에서 관리합니다.
+                </p>
+                <ul>
+                  <li>액션은 액션 로직만 담당하도록 책임 분리</li>
+                  <li>선행 액션과 블로킹 액션을 인스펙터에서 조합</li>
+                  <li>프로토타입 이후 기능 확장과 디버깅 비용 감소</li>
+                </ul>
+                <p class="code-ref">대표 구조: ActionBase, MoveAction, CameraEffectManager</p>
+              </div>
+              <pre><code>ActionBase
+ ├─ Validate() : 입력과 진입 조건 확인
+ ├─ Execute()  : 액션별 동작 수행
+ └─ Register / Unregister : 상태 초기화와 해제</code></pre>
+            </div>
+          </article>
+
+          <article class="part-card">
+            <div class="implementation-head">
+              <span>Part 02 / DISTORIA</span>
+              <h3>Gun Recoil & Camera Feedback</h3>
+            </div>
+            <div class="part-body">
+              <div>
+                <p>
+                  총기별 반동을 데이터 기반으로 조정할 수 있게 만들었습니다.<br />
+                  KICK, Curve, Noise를 조합해 반복감이 적은 피드백을 구성했습니다.
+                </p>
+                <ul>
+                  <li>총기별 회전/이동 반동 값을 ScriptableObject로 분리</li>
+                  <li>발사 반동과 폭발 카메라 쉐이크 로직 분리</li>
+                  <li>Weapon Sway를 추가해 조준 시 손맛 보강</li>
+                </ul>
+                <p class="code-ref">대표 구조: RecoilDataSO, CameraShake, ExplosionCameraShake</p>
+              </div>
+              <pre><code>Recoil = KickForce
+       + Curve.Evaluate(time)
+       + Noise
+
+Restore = SpringDamping(recoil, deltaTime)</code></pre>
+            </div>
+          </article>
+
+          <article class="part-card">
+            <div class="implementation-head">
+              <span>Part 03 / DODODOIT!</span>
+              <h3>Rope Grab & Swing Flow</h3>
+            </div>
+            <div class="part-body">
+              <div>
+                <p>
+                  그랩 포인트 탐지부터 로프 연출, 스윙 상태 전환까지 연결했습니다.<br />
+                  후방 포인트가 잡히는 예외를 처리해 의도한 방향의 액션만 허용했습니다.
+                </p>
+                <ul>
+                  <li>Overlap Sphere 기반 탐지와 Grappable 컴포넌트 확인</li>
+                  <li>StateMachine과 연동해 중복 실행 방지</li>
+                  <li>사인파 로프 모션으로 로프가 날아가는 감각 연출</li>
+                </ul>
+                <p class="code-ref">대표 파일: PlayerEnterGrapllingState.cs, PlayerGrapplingState.cs</p>
+              </div>
+              <pre><code>Detect Grab Point
+ → Check Grappable
+ → Draw Rope with LineRenderer
+ → Align Player
+ → Enter Swing State</code></pre>
+            </div>
+          </article>
+
+          <article class="part-card">
+            <div class="implementation-head">
+              <span>Part 04 / DISTORIA</span>
+              <h3>Sound Integration & Debug Tooling</h3>
+            </div>
+            <div class="part-body">
+              <div>
+                <p>
+                  FMOD 이벤트 재생과 파라미터 조작을 게임 구조에 맞게 정리했습니다.<br />
+                  반복 테스트가 많은 기능은 치트 GUI로 묶어 개발 편의성을 높였습니다.
+                </p>
+                <ul>
+                  <li>대쉬, 피격, 전투 BGM, 보스 BGM 적용</li>
+                  <li>무기/아이템/재화/사운드 테스트 버튼 구성</li>
+                  <li>SaveLoadManager와 연동해 사운드 설정 유지</li>
+                </ul>
+                <p class="code-ref">대표 구조: SoundManager, BusVolumeSlider, SaveLoadManager</p>
+              </div>
+              <pre><code>SoundManager
+ ├─ Play Event
+ ├─ Set Parameter
+ └─ Bus Volume Save / Load</code></pre>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="media" class="media section" data-section="media">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Gameplay Media</p>
+          <h2>프로젝트 영상 링크</h2>
+        </div>
+        <div class="media-grid" data-reveal>
+          <article>
+            <a
+              class="video-preview"
+              href="https://youtu.be/cFRcEqi2p98?si=Ut_l6OMA-guHJvP-"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="DODODOIT 플레이 영상 열기"
+            >
+              <img
+                src="https://i.ytimg.com/vi/cFRcEqi2p98/hqdefault.jpg"
+                alt="DODODOIT gameplay video thumbnail"
+              />
+            </a>
+            <div>
+              <span>DODODOIT!</span>
+              <h3>로프 스윙 플레이 영상</h3>
+              <p>로프 액션과 카메라 블렌딩을 확인할 수 있는 시연 영상입니다.</p>
+              <a
+                class="video-link"
+                href="https://youtu.be/cFRcEqi2p98?si=Ut_l6OMA-guHJvP-"
+                target="_blank"
+                rel="noreferrer"
+              >
+                시연영상
+              </a>
+            </div>
+          </article>
+          <article>
+            <a
+              class="video-preview"
+              href="https://youtu.be/0YSdgVRUTRg?si=qb93gIjcvQMVFv1p"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="DISTORIA 졸업작품 시연영상 열기"
+            >
+              <img
+                src="https://i.ytimg.com/vi/C_0VMI0NAVs/hqdefault.jpg"
+                alt="DISTORIA promotional video thumbnail"
+              />
+            </a>
+            <div>
+              <span>DISTORIA</span>
+              <h3>졸업작품 홍보 / 시연 영상</h3>
+              <p>홍보영상 썸네일을 사용했습니다. 클릭하면 시연영상으로 이동합니다.</p>
+              <div class="video-actions">
+                <a
+                  class="video-link"
+                  href="https://youtu.be/0YSdgVRUTRg?si=qb93gIjcvQMVFv1p"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  시연영상
+                </a>
+                <a
+                  class="video-link secondary"
+                  href="https://youtu.be/C_0VMI0NAVs?si=epGgIKkUyA3C9Dvi"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  홍보영상
+                </a>
+              </div>
+            </div>
+          </article>
+          <article>
+            <a
+              class="video-preview"
+              href="https://youtu.be/3WOTS8957QI?si=dC9m4plc5OQhE6wi"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="AR AutoBattler 플레이 영상 열기"
+            >
+              <img
+                src="https://i.ytimg.com/vi/3WOTS8957QI/hqdefault.jpg"
+                alt="AR AutoBattler gameplay video thumbnail"
+              />
+            </a>
+            <div>
+              <span>AR AutoBattler</span>
+              <h3>AR 오토배틀러 플레이 영상</h3>
+              <p>AR 표면 탐지와 오토배틀러 전투 흐름을 확인할 수 있습니다.</p>
+              <a
+                class="video-link"
+                href="https://youtu.be/3WOTS8957QI?si=dC9m4plc5OQhE6wi"
+                target="_blank"
+                rel="noreferrer"
+              >
+                시연영상
+              </a>
+            </div>
+          </article>
+          <article>
+            <a
+              class="video-preview"
+              href="https://youtu.be/gHMwJ_-S5NI?si=hZaYgQnQW_qQiZEr"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Network R&D 테스트 영상 열기"
+            >
+              <img
+                src="https://i.ytimg.com/vi/gHMwJ_-S5NI/hqdefault.jpg"
+                alt="Network R&D video thumbnail"
+              />
+            </a>
+            <div>
+              <span>Network R&amp;D</span>
+              <h3>채팅 / 위치 동기화 테스트</h3>
+              <p>서버 접속, 채팅, 클라이언트 위치 동기화 테스트 영상입니다.</p>
+              <a
+                class="video-link"
+                href="https://youtu.be/gHMwJ_-S5NI?si=hZaYgQnQW_qQiZEr"
+                target="_blank"
+                rel="noreferrer"
+              >
+                시연영상
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="skills section" data-section="skills">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Technical Strengths</p>
+          <h2>강점이 드러나는 구현 영역</h2>
+        </div>
+        <div class="skill-strip" data-reveal>
+          <div>
+            <strong>Character Control</strong>
+            <span>입력, 상태 전환, 이동 감각</span>
+          </div>
+          <div>
+            <strong>Game Feel</strong>
+            <span>카메라, 반동, 사운드, 이펙트</span>
+          </div>
+          <div>
+            <strong>Unity Tools</strong>
+            <span>ScriptableObject, Editor Utility, FMOD</span>
+          </div>
+          <div>
+            <strong>R&amp;D</strong>
+            <span>AR Foundation, Behaviour Tree, Network</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact section" data-section="contact" data-reveal>
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Han JongHun</h2>
+          <p>청강문화산업대학교 게임 콘텐츠 스쿨 / 프로그래밍 전공</p>
+        </div>
+        <address class="contact-links">
+          <a href="mailto:duckbaee23@gmail.com">duckbaee23@gmail.com</a>
+          <a href="tel:+821034367072">010-3436-7072</a>
+          <a href="https://github.com/DuckBaee">GitHub: DuckBaee</a>
+        </address>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
