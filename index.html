@@ -3,667 +3,146 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Han JongHun | Gameplay Programmer Portfolio</title>
-    <meta
-      name="description"
-      content="Game Feel에 집중하는 게임플레이 프로그래머 한종훈의 회사 지원용 웹 포트폴리오"
-    />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
-    />
+    <meta name="theme-color" content="#0a0d12" />
+    <meta name="description" content="문제를 발견하고 플레이 결과를 구조로 바꾸는 Unity 클라이언트 프로그래머 한종훈의 포트폴리오" />
+    <meta property="og:title" content="한종훈 — Unity Client Programmer" />
+    <meta property="og:description" content="Gameplay, Camera Feedback, Data Pipeline, AI와 Network까지. 코드와 Git 근거로 정리한 프로젝트 포트폴리오." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>한종훈 — Unity Client Programmer</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="scroll-progress" data-progress aria-hidden="true"></div>
+    <div class="progress" data-progress aria-hidden="true"></div>
     <header class="site-header" data-header>
-      <a class="brand" href="#top" aria-label="Han JongHun portfolio home">HJH</a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#projects" data-nav-link>Projects</a>
-        <a href="#worklog" data-nav-link>Work Log</a>
-        <a href="#implementation" data-nav-link>Implementation</a>
-        <a href="#media" data-nav-link>Media</a>
-        <a href="#skills" data-nav-link>Skills</a>
-        <a href="#contact" data-nav-link>Contact</a>
+      <a class="brand" href="#top" aria-label="포트폴리오 처음으로"><strong>HJH</strong><span>CLIENT / 05</span></a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#work" data-nav-link>Work</a><a href="#cases" data-nav-link>Cases</a><a href="#approach" data-nav-link>Approach</a><a href="#contact" data-nav-link>Contact</a>
       </nav>
+      <a class="header-cta" href="mailto:duckbaee23@gmail.com">Let’s talk</a>
     </header>
 
     <main id="top">
-      <section class="hero resume-hero">
-        <div class="hero-content" data-reveal>
-          <p class="eyebrow">Gameplay Programmer Portfolio</p>
-          <h1>Game Feel을 설계하는<br />한종훈입니다.</h1>
-          <p class="hero-lead">
-            Unity 기반 캐릭터 액션과 카메라 피드백을 구현합니다.<br />
-            플레이어가 손끝으로 느끼는 반응을 가장 중요하게 봅니다.
-          </p>
-          <div class="hero-actions" aria-label="Portfolio links">
-            <a class="button primary" href="#projects">프로젝트 보기</a>
-            <a class="button secondary" href="#media">영상 보기</a>
-          </div>
+      <section class="hero" data-section="top">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy" data-reveal>
+          <p class="kicker"><span></span>Unity Client Programmer</p>
+          <h1>플레이의 문제를<br /><em>구조로 해결합니다.</em></h1>
+          <p class="hero-summary">프로토타입에서 발견한 불안정한 결과를 상태, 데이터, 파이프라인으로 다시 설계하고<br />카메라·사운드·레벨까지 연결해 최종 플레이 경험으로 완성합니다.</p>
+          <div class="hero-actions"><a class="button primary" href="#work">프로젝트 살펴보기 <span>↘</span></a><a class="button ghost" href="https://github.com/DuckBaee" target="_blank" rel="noreferrer">GitHub ↗</a></div>
         </div>
-
-        <aside class="hero-profile" aria-label="Profile summary" data-reveal>
-          <div class="profile-card">
-            <span>Candidate</span>
-            <strong>Han JongHun</strong>
-            <p>청강문화산업대학교 게임 콘텐츠 스쿨 / 프로그래밍 전공</p>
-          </div>
-          <div class="hero-stats">
-            <div>
-              <span>Main Stack</span>
-              <strong>Unity / C#</strong>
-            </div>
-            <div>
-              <span>Focus</span>
-              <strong>Character, Camera, Feedback</strong>
-            </div>
-            <div>
-              <span>Recent Project</span>
-              <strong>DISTORIA completed in 2025.11</strong>
-            </div>
-          </div>
-          <div class="project-radar" aria-label="Featured project list">
-            <a href="#projects"><span>01</span>DISTORIA</a>
-            <a href="#projects"><span>02</span>DODODOIT!</a>
-            <a href="#projects"><span>03</span>AR AutoBattler</a>
-            <a href="#projects"><span>04</span>Network R&amp;D</a>
-          </div>
-        </aside>
-      </section>
-
-      <section class="intro section" data-section="intro">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Candidate Profile</p>
-          <h2>플레이 감각을 코드로 조율하는 프로그래머</h2>
+        <div class="hero-proof" data-reveal>
+          <div class="proof-orbit" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core"><span>PLAY</span><strong>→</strong><span>CODE</span></div></div>
+          <div class="hero-note"><span>Core statement</span><p>많이 만든 사람보다,<br />왜 바꿨는지 설명할 수 있는 사람.</p></div>
         </div>
-        <div class="intro-grid" data-reveal>
-          <p>
-            로프 액션, FPS 반동, AR 게임 사이클, 네트워크 R&D를 경험했습니다.<br />
-            입력과 피드백이 맞물리는 순간을 코드로 조율합니다.
-          </p>
-          <ul class="focus-list">
-            <li>상태 기반 캐릭터 액션과 입력 조건 설계</li>
-            <li>Cinemachine, 카메라 쉐이크, 반동 커브를 활용한 체감형 연출</li>
-            <li>팀 개발 일정 관리, 개발 파이프라인 정리, 협업용 툴 제작</li>
-          </ul>
+        <div class="hero-index" aria-label="포트폴리오 요약" data-reveal>
+          <div><span>01</span><strong>Gameplay</strong><small>Action · Movement · Rope</small></div>
+          <div><span>02</span><strong>Feedback</strong><small>Camera · Recoil · FMOD</small></div>
+          <div><span>03</span><strong>Systems</strong><small>AI · Data · Network</small></div>
+          <div><span>04</span><strong>Evidence</strong><small>Code · Git · Limits</small></div>
         </div>
       </section>
 
-      <section id="projects" class="projects section" data-section="projects">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Selected Projects</p>
-          <h2>지원용 핵심 프로젝트</h2>
-        </div>
-
-        <article class="project feature interactive-card" data-reveal data-tilt>
-          <div class="project-media">
-            <img src="assets/p03_02_Image70.jpg" alt="DODODOIT rope action gameplay" />
-          </div>
-          <div class="project-copy">
-            <div class="project-meta">
-              <span>2024.09 - 2024.11</span>
-              <span>Technical Director / Client Programmer</span>
-            </div>
-            <h3>DODODOIT!</h3>
-            <div class="project-tags" aria-label="DODODOIT technology stack">
-              <span>Unity</span>
-              <span>C#</span>
-              <span>Cinemachine</span>
-              <span>StateMachine</span>
-              <span>LineRenderer</span>
-              <span>FMOD</span>
-            </div>
-            <p>
-              로프 스윙 러닝 액션 게임입니다.<br />
-              그랩, 체공, 카메라 블렌딩을 연결해 속도감 있는 이동을 구현했습니다.
-            </p>
-            <dl class="impact-list">
-              <div>
-                <dt>핵심 구현</dt>
-                <dd>Overlap Sphere 기반 그랩 탐지와 StateMachine 연동을 구현했습니다.</dd>
-              </div>
-              <div>
-                <dt>연출 개선</dt>
-                <dd>LineRenderer 로프 모션과 Cinemachine 블렌딩으로 액션감을 강화했습니다.</dd>
-              </div>
-              <div>
-                <dt>협업 기여</dt>
-                <dd>개발 파이프라인, 일정 관리, 컷씬/사운드/애니메이션 연동을 담당했습니다.</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
-
-        <article class="project reverse interactive-card" data-reveal data-tilt>
-          <div class="project-media">
-            <img src="assets/distoria_16_9.png" alt="DISTORIA key visual" />
-          </div>
-          <div class="project-copy">
-            <div class="project-meta">
-              <span>2025.03 - 2025.11</span>
-              <span>Project Manager / Client Programmer</span>
-              <span>STOVE Indie Released</span>
-            </div>
-            <h3>DISTORIA</h3>
-            <div class="project-tags" aria-label="DISTORIA technology stack">
-              <span>Unity</span>
-              <span>C#</span>
-              <span>FMOD</span>
-              <span>DoTween</span>
-              <span>ScriptableObject</span>
-              <span>AnimationCurve</span>
-            </div>
-            <p>
-              로그라이크 FPS 졸업 프로젝트입니다.<br />
-              STOVE Indie에 출시된 작품이며, 플레이어 액션과 피드백 구현을 담당했습니다.
-            </p>
-            <div class="project-links">
-              <a href="https://store.onstove.com/games/102916" target="_blank" rel="noreferrer">
-                STOVE Indie
-              </a>
-            </div>
-            <dl class="impact-list">
-              <div>
-                <dt>액션 시스템</dt>
-                <dd>ActionBase로 실행 조건, 블로킹, 등록/해제 흐름을 분리했습니다.</dd>
-              </div>
-              <div>
-                <dt>총기 반동과 카메라 피드백</dt>
-                <dd>KICK, AnimationCurve, Noise, SpringDamping을 조합해 총기별 절차적 반동을 설계했습니다.</dd>
-              </div>
-              <div>
-                <dt>사운드/개발 편의</dt>
-                <dd>FMOD 재생 구조와 테스트용 치트 GUI를 제작해 개발 효율을 높였습니다.</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
-
-        <div class="project-grid">
-          <article class="project-mini interactive-card" data-reveal data-tilt>
-            <img src="assets/p35_01_Image199.jpg" alt="AR AutoBattler gameplay" />
-            <div>
-              <div class="project-meta">
-                <span>2024.10 - 2024.11</span>
-                <span>Personal R&amp;D</span>
-              </div>
-              <h3>AR AutoBattler</h3>
-              <div class="project-tags compact" aria-label="AR AutoBattler technology stack">
-                <span>Unity</span>
-                <span>AR Foundation</span>
-                <span>Behaviour Tree</span>
-                <span>Android</span>
-              </div>
-              <p>
-                AR Foundation 기반 오토배틀러입니다.<br />
-                표면 탐지, 게임 사이클, Behaviour Tree 기반 AI를 구현했습니다.
-              </p>
-            </div>
-          </article>
-
-          <article class="project-mini interactive-card" data-reveal data-tilt>
-            <img src="assets/p41_01_Image228.jpg" alt="Network R&D gameplay synchronization test" />
-            <div>
-              <div class="project-meta">
-                <span>2024.05 - 2024.06</span>
-                <span>Personal R&amp;D</span>
-              </div>
-              <h3>Network R&amp;D</h3>
-              <div class="project-tags compact" aria-label="Network R&D technology stack">
-                <span>C#</span>
-                <span>.NET 8</span>
-                <span>IOCP</span>
-                <span>Unity</span>
-                <span>NavMesh</span>
-              </div>
-              <p>
-                데디케이트 서버 채팅 및 위치 동기화 R&D입니다.<br />
-                브로드캐스팅, 접속 관리, SocketAsyncEventArgs 풀링을 실험했습니다.
-              </p>
-            </div>
-          </article>
-        </div>
+      <section class="statement section" aria-labelledby="statement-title">
+        <p class="section-label" data-reveal>What I do</p>
+        <div class="statement-grid"><h2 id="statement-title" data-reveal>감각을 구현하고,<br />구조로 유지합니다.</h2><div class="statement-copy" data-reveal><p>액션의 재미는 입력 한 번에서 끝나지 않습니다. 이동 결과가 반복 가능해야 하고, 카메라와 사운드가 같은 상태를 바라봐야 하며, 디자이너가 다시 조정할 수 있어야 합니다.</p><p>다섯 프로젝트의 코드와 Git 이력을 바탕으로 <strong>문제 → 판단 → 구현 → 검증</strong>의 흐름이 드러나는 사례만 골랐습니다.</p></div></div>
       </section>
 
-      <section id="worklog" class="worklog section" data-section="worklog">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Project Work Log</p>
-          <h2>프로젝트별 담당 작업과 시행착오</h2>
-        </div>
-
-        <div class="worklog-list" data-reveal>
-          <article class="worklog-card">
-            <div class="worklog-title">
-              <strong>Project 01</strong>
-              <span>2025.03 - 2025.11</span>
-              <h3>DISTORIA</h3>
-              <p>로그라이크 FPS 졸업 프로젝트</p>
-              <ul class="role-points" aria-label="DISTORIA contribution summary">
-                <li>PM / Client Programmer</li>
-                <li>플레이어 액션, 반동, 사운드 이식</li>
-                <li>STOVE Indie 출시</li>
-              </ul>
-              <a class="store-link" href="https://store.onstove.com/games/102916" target="_blank" rel="noreferrer">
-                STOVE Indie 출시 페이지
-              </a>
-            </div>
-            <div class="worklog-content">
-              <section>
-                <h4>담당한 작업</h4>
-                <p>
-                  플레이어 이동 프로토타입, 절차적 생성 반동 시스템,
-                  카메라 bobbing, FMOD 사운드 이식을 담당했습니다.
-                </p>
-              </section>
-              <section>
-                <h4>시행착오</h4>
-                <p>
-                  반동이 커브를 그대로 따라가며 선형적으로 보이는 문제가 있었습니다.
-                  KICK, Curve, Noise, SpringDamping을 분리해 발사와 복귀감을 조정했습니다.
-                </p>
-              </section>
-              <section>
-                <h4>정리</h4>
-                <p>
-                  플레이 감각뿐 아니라 사운드, 그래픽 옵션, 빌드 품질까지
-                  출시 직전 폴리싱 흐름을 함께 경험한 프로젝트입니다.
-                </p>
-              </section>
+      <section id="work" class="work section" data-section="work" aria-labelledby="work-title">
+        <div class="section-head" data-reveal><div><p class="section-label">Selected work / 05</p><h2 id="work-title">프로젝트보다<br />판단을 보여줍니다.</h2></div><p>각 프로젝트에서 가장 방어 가능한 문제 해결 한 가지를 전면에 배치했습니다.</p></div>
+        <div class="project-list">
+          <article class="project-card feature" data-project-card data-reveal>
+            <a class="project-visual" href="#case-distoria" aria-label="DISTORIA 사례 보기"><img src="assets/distoria_16_9.png" alt="DISTORIA 키 비주얼" /><span class="visual-index">01</span><span class="visual-action">Case study ↘</span></a>
+            <div class="project-body">
+              <div class="project-topline"><span>2025 · 16인 팀 · 출시</span><span>PM / Client Programmer</span></div><h3>DISTORIA</h3>
+              <p class="project-thesis">서로 다른 Camera Effect가 같은 Transform을 점유하며 발생한 복귀 간섭을 Pivot 계층 분리로 해결했습니다.</p>
+              <div class="project-flow" aria-label="DISTORIA 문제 해결 흐름"><span>Shared Transform</span><b>→</b><span>Effect Conflict</span><b>→</b><span>Dedicated Pivots</span></div>
+              <ul class="project-points"><li>무기별 Curve · Noise · Spring Damping 기반 Recoil</li><li>FMOD Bank → ScriptableObject 자동화 파이프라인</li><li>SceneGroup 기반 로딩과 게임 흐름 통합</li></ul>
+              <div class="tags"><span>Unity</span><span>C#</span><span>FMOD</span><span>ScriptableObject</span></div><a class="text-link" href="https://store.onstove.com/games/102916" target="_blank" rel="noreferrer">STOVE 출시 페이지 ↗</a>
             </div>
           </article>
 
-          <article class="worklog-card">
-            <div class="worklog-title">
-              <strong>Project 02</strong>
-              <span>2024.09 - 2024.12</span>
-              <h3>DODODOIT!</h3>
-              <p>로프 스윙 러닝 액션 게임</p>
-              <ul class="role-points" aria-label="DODODOIT contribution summary">
-                <li>Technical Director / Client Programmer</li>
-                <li>로프 액션, 카메라, 컷씬/사운드 연동</li>
-                <li>팀 개발 파이프라인 관리</li>
-              </ul>
-            </div>
-            <div class="worklog-content">
-              <section>
-                <h4>담당한 작업</h4>
-                <p>
-                  로프 액션 구조, LineRenderer 연출, 로프 포인트 판정,
-                  카메라 폴리싱, 컷씬/로딩/UI, FMOD 사운드 적용을 진행했습니다.
-                </p>
-              </section>
-              <section>
-                <h4>시행착오</h4>
-                <p>
-                  레벨이 회전하거나 커브를 도는 구간에서 로프 방향과 캐릭터 방향이 어긋났습니다.
-                  로프 포인트, 상태 전환, 카메라 충돌 처리를 반복적으로 수정했습니다.
-                </p>
-              </section>
-              <section>
-                <h4>정리</h4>
-                <p>
-                  액션 구현 이후에도 카메라, 이펙트, 사운드, 튜토리얼까지 연결해야
-                  실제 게임 느낌이 완성된다는 점을 배웠습니다.
-                </p>
-              </section>
+          <article class="project-card feature reverse" data-project-card data-reveal>
+            <a class="project-visual portrait" href="#case-dododoit" aria-label="DODODOIT 사례 보기"><img src="assets/p03_02_Image70.jpg" alt="DODODOIT 로프 스윙 플레이 화면" /><span class="visual-index">02</span><span class="visual-action">Case study ↘</span></a>
+            <div class="project-body">
+              <div class="project-topline"><span>2024 · 12인 팀</span><span>TD / Client Programmer</span></div><h3>DODODOIT!</h3>
+              <p class="project-thesis">진입 속도에 민감한 SpringJoint 결과를 고정 반경·회전 기반 궤적으로 바꾸고 Rope 수명주기를 상태로 분리했습니다.</p>
+              <div class="project-flow" aria-label="DODODOIT 문제 해결 흐름"><span>SpringJoint</span><b>→</b><span>Fixed Radius</span><b>→</b><span>Enter · Swing · Exit</span></div>
+              <ul class="project-points"><li>로컬 forward/right 기준 Target 탐색과 회전</li><li>Rope State를 Camera · FMOD · Animation 전환 기준으로 사용</li><li>Tutorial · Curve · Ground 진입 Edge Case 안정화</li></ul>
+              <div class="tags"><span>Unity</span><span>C#</span><span>Cinemachine</span><span>State Machine</span></div><a class="text-link" href="https://youtu.be/cFRcEqi2p98?si=Ut_l6OMA-guHJvP-" target="_blank" rel="noreferrer">플레이 영상 ↗</a>
             </div>
           </article>
 
-          <article class="worklog-card">
-            <div class="worklog-title">
-              <strong>Project 03</strong>
-              <span>2024.05 - 2024.06</span>
-              <h3>Network R&amp;D</h3>
-              <p>IOCP-Chat-Server / Unity 채팅 테스트</p>
-              <ul class="role-points" aria-label="Network R&D contribution summary">
-                <li>개인/소규모 R&D</li>
-                <li>IOCP 서버 로직, Unity 클라이언트</li>
-                <li>NavMesh 기반 위치 동기화</li>
-              </ul>
-            </div>
-            <div class="worklog-content">
-              <section>
-                <h4>담당한 작업</h4>
-                <p>
-                  IOCP 채팅 서버 로직과 Unity 클라이언트 NetworkManager를 구성했습니다.
-                  NavMesh 기반 위치 동기화와 서버 접속 테스트 환경을 함께 정리했습니다.
-                </p>
-              </section>
-              <section>
-                <h4>시행착오</h4>
-                <p>
-                  서버 로직을 완성해가는 과정에서 클라이언트 표시와 메시지 흐름을 반복 수정했습니다.
-                  원격 플레이어 이동을 NavMesh로 보정하며 동기화 흐름을 점검했습니다.
-                </p>
-              </section>
-              <section>
-                <h4>정리</h4>
-                <p>
-                  서버 프로그램과 Unity 클라이언트를 함께 다루며,
-                  송수신 구조와 클라이언트 위치 보정이 함께 설계되어야 함을 배웠습니다.
-                </p>
-              </section>
-            </div>
-          </article>
-
-          <article class="worklog-card">
-            <div class="worklog-title">
-              <strong>Project 04</strong>
-              <span>2024.10 - 2024.11</span>
-              <h3>AR AutoBattler</h3>
-              <p>AR Foundation 개인 연구 프로젝트</p>
-              <ul class="role-points" aria-label="AR AutoBattler contribution summary">
-                <li>개인 연구 프로젝트</li>
-                <li>AR 표면 탐지, 게임 사이클</li>
-                <li>Behaviour Tree 기반 AI</li>
-              </ul>
-            </div>
-            <div class="worklog-content">
-              <section>
-                <h4>담당한 작업</h4>
-                <p>
-                  AR Foundation 표면 탐지, 오토배틀러 전투 사이클,
-                  Unity 6 Behaviour Tree 기반 캐릭터 AI를 구현했습니다.
-                </p>
-              </section>
-              <section>
-                <h4>시행착오</h4>
-                <p>
-                  모바일 환경에서는 PC보다 디버깅과 최적화 확인 비용이 컸습니다.
-                  Android Logcat과 Profiler를 함께 보며 AR 배치와 전투 흐름을 점검했습니다.
-                </p>
-              </section>
-              <section>
-                <h4>정리</h4>
-                <p>
-                  AR 기능을 단순히 붙이는 것이 아니라, 장르 규칙과 UI,
-                  AI 판단 흐름 안에 녹여내는 연습이 된 프로젝트입니다.
-                </p>
-              </section>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="implementation" class="implementation section" data-section="implementation">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Implementation Notes</p>
-          <h2>담당 파트와 구현 방식</h2>
-        </div>
-
-        <div class="part-stack" data-reveal>
-          <article class="part-card">
-            <div class="implementation-head">
-              <span>Part 01 / DISTORIA</span>
-              <h3>Player Action System</h3>
-            </div>
-            <div class="part-body">
-              <div>
-                <p>
-                  이동, 대쉬, 공격 같은 액션을 컴포넌트 단위로 분리했습니다.<br />
-                  실행 조건과 블로킹 조건은 공통 구조에서 관리합니다.
-                </p>
-                <ul>
-                  <li>액션은 액션 로직만 담당하도록 책임 분리</li>
-                  <li>선행 액션과 블로킹 액션을 인스펙터에서 조합</li>
-                  <li>프로토타입 이후 기능 확장과 디버깅 비용 감소</li>
-                </ul>
-                <p class="code-ref">대표 구조: ActionBase, MoveAction, CameraEffectManager</p>
-              </div>
-              <pre><code>ActionBase
- ├─ Validate() : 입력과 진입 조건 확인
- ├─ Execute()  : 액션별 동작 수행
- └─ Register / Unregister : 상태 초기화와 해제</code></pre>
-            </div>
-          </article>
-
-          <article class="part-card">
-            <div class="implementation-head">
-              <span>Part 02 / DISTORIA</span>
-              <h3>Gun Recoil & Camera Feedback</h3>
-            </div>
-            <div class="part-body">
-              <div>
-                <p>
-                  총기별 반동을 데이터 기반으로 조정할 수 있게 만들었습니다.<br />
-                  KICK, Curve, Noise를 조합해 반복감이 적은 피드백을 구성했습니다.
-                </p>
-                <ul>
-                  <li>총기별 회전/이동 반동 값을 ScriptableObject로 분리</li>
-                  <li>발사 반동과 폭발 카메라 쉐이크 로직 분리</li>
-                  <li>Weapon Sway를 추가해 조준 시 손맛 보강</li>
-                </ul>
-                <p class="code-ref">대표 구조: RecoilDataSO, CameraShake, ExplosionCameraShake</p>
-              </div>
-              <pre><code>Recoil = KickForce
-       + Curve.Evaluate(time)
-       + Noise
-
-Restore = SpringDamping(recoil, deltaTime)</code></pre>
-            </div>
-          </article>
-
-          <article class="part-card">
-            <div class="implementation-head">
-              <span>Part 03 / DODODOIT!</span>
-              <h3>Rope Grab & Swing Flow</h3>
-            </div>
-            <div class="part-body">
-              <div>
-                <p>
-                  그랩 포인트 탐지부터 로프 연출, 스윙 상태 전환까지 연결했습니다.<br />
-                  후방 포인트가 잡히는 예외를 처리해 의도한 방향의 액션만 허용했습니다.
-                </p>
-                <ul>
-                  <li>Overlap Sphere 기반 탐지와 Grappable 컴포넌트 확인</li>
-                  <li>StateMachine과 연동해 중복 실행 방지</li>
-                  <li>사인파 로프 모션으로 로프가 날아가는 감각 연출</li>
-                </ul>
-                <p class="code-ref">대표 파일: PlayerEnterGrapllingState.cs, PlayerGrapplingState.cs</p>
-              </div>
-              <pre><code>Detect Grab Point
- → Check Grappable
- → Draw Rope with LineRenderer
- → Align Player
- → Enter Swing State</code></pre>
-            </div>
-          </article>
-
-          <article class="part-card">
-            <div class="implementation-head">
-              <span>Part 04 / DISTORIA</span>
-              <h3>Sound Integration & Debug Tooling</h3>
-            </div>
-            <div class="part-body">
-              <div>
-                <p>
-                  FMOD 이벤트 재생과 파라미터 조작을 게임 구조에 맞게 정리했습니다.<br />
-                  반복 테스트가 많은 기능은 치트 GUI로 묶어 개발 편의성을 높였습니다.
-                </p>
-                <ul>
-                  <li>대쉬, 피격, 전투 BGM, 보스 BGM 적용</li>
-                  <li>무기/아이템/재화/사운드 테스트 버튼 구성</li>
-                  <li>SaveLoadManager와 연동해 사운드 설정 유지</li>
-                </ul>
-                <p class="code-ref">대표 구조: SoundManager, BusVolumeSlider, SaveLoadManager</p>
-              </div>
-              <pre><code>SoundManager
- ├─ Play Event
- ├─ Set Parameter
- └─ Bus Volume Save / Load</code></pre>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="media" class="media section" data-section="media">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Gameplay Media</p>
-          <h2>프로젝트 영상 링크</h2>
-        </div>
-        <div class="media-grid" data-reveal>
-          <article>
-            <a
-              class="video-preview"
-              href="https://youtu.be/cFRcEqi2p98?si=Ut_l6OMA-guHJvP-"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="DODODOIT 플레이 영상 열기"
-            >
-              <img
-                src="https://i.ytimg.com/vi/cFRcEqi2p98/hqdefault.jpg"
-                alt="DODODOIT gameplay video thumbnail"
-              />
-            </a>
-            <div>
-              <span>DODODOIT!</span>
-              <h3>로프 스윙 플레이 영상</h3>
-              <p>로프 액션과 카메라 블렌딩을 확인할 수 있는 시연 영상입니다.</p>
-              <a
-                class="video-link"
-                href="https://youtu.be/cFRcEqi2p98?si=Ut_l6OMA-guHJvP-"
-                target="_blank"
-                rel="noreferrer"
-              >
-                시연영상
-              </a>
-            </div>
-          </article>
-          <article>
-            <a
-              class="video-preview"
-              href="https://youtu.be/0YSdgVRUTRg?si=qb93gIjcvQMVFv1p"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="DISTORIA 졸업작품 시연영상 열기"
-            >
-              <img
-                src="https://i.ytimg.com/vi/C_0VMI0NAVs/hqdefault.jpg"
-                alt="DISTORIA promotional video thumbnail"
-              />
-            </a>
-            <div>
-              <span>DISTORIA</span>
-              <h3>졸업작품 홍보 / 시연 영상</h3>
-              <p>홍보영상 썸네일을 사용했습니다. 클릭하면 시연영상으로 이동합니다.</p>
-              <div class="video-actions">
-                <a
-                  class="video-link"
-                  href="https://youtu.be/0YSdgVRUTRg?si=qb93gIjcvQMVFv1p"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  시연영상
-                </a>
-                <a
-                  class="video-link secondary"
-                  href="https://youtu.be/C_0VMI0NAVs?si=epGgIKkUyA3C9Dvi"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  홍보영상
-                </a>
-              </div>
-            </div>
-          </article>
-          <article>
-            <a
-              class="video-preview"
-              href="https://youtu.be/3WOTS8957QI?si=dC9m4plc5OQhE6wi"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="AR AutoBattler 플레이 영상 열기"
-            >
-              <img
-                src="https://i.ytimg.com/vi/3WOTS8957QI/hqdefault.jpg"
-                alt="AR AutoBattler gameplay video thumbnail"
-              />
-            </a>
-            <div>
-              <span>AR AutoBattler</span>
-              <h3>AR 오토배틀러 플레이 영상</h3>
-              <p>AR 표면 탐지와 오토배틀러 전투 흐름을 확인할 수 있습니다.</p>
-              <a
-                class="video-link"
-                href="https://youtu.be/3WOTS8957QI?si=dC9m4plc5OQhE6wi"
-                target="_blank"
-                rel="noreferrer"
-              >
-                시연영상
-              </a>
-            </div>
-          </article>
-          <article>
-            <a
-              class="video-preview"
-              href="https://youtu.be/gHMwJ_-S5NI?si=hZaYgQnQW_qQiZEr"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Network R&D 테스트 영상 열기"
-            >
-              <img
-                src="https://i.ytimg.com/vi/gHMwJ_-S5NI/hqdefault.jpg"
-                alt="Network R&D video thumbnail"
-              />
-            </a>
-            <div>
-              <span>Network R&amp;D</span>
-              <h3>채팅 / 위치 동기화 테스트</h3>
-              <p>서버 접속, 채팅, 클라이언트 위치 동기화 테스트 영상입니다.</p>
-              <a
-                class="video-link"
-                href="https://youtu.be/gHMwJ_-S5NI?si=hZaYgQnQW_qQiZEr"
-                target="_blank"
-                rel="noreferrer"
-              >
-                시연영상
-              </a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="skills" class="skills section" data-section="skills">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">Technical Strengths</p>
-          <h2>강점이 드러나는 구현 영역</h2>
-        </div>
-        <div class="skill-strip" data-reveal>
-          <div>
-            <strong>Character Control</strong>
-            <span>입력, 상태 전환, 이동 감각</span>
-          </div>
-          <div>
-            <strong>Game Feel</strong>
-            <span>카메라, 반동, 사운드, 이펙트</span>
-          </div>
-          <div>
-            <strong>Unity Tools</strong>
-            <span>ScriptableObject, Editor Utility, FMOD</span>
-          </div>
-          <div>
-            <strong>R&amp;D</strong>
-            <span>AR Foundation, Behaviour Tree, Network</span>
+          <div class="project-grid">
+            <article class="project-tile" data-project-card data-reveal><div class="tile-image"><img src="assets/p35_01_Image199.jpg" alt="AR 오토배틀러 플레이 화면" /><span>03</span></div><div class="tile-body"><p class="project-topline"><span>AR / AI</span><span>Personal R&amp;D</span></p><h3>AR AutoBattler</h3><p>기본 최근접 탐색을 체력 비율 우선·거리 tie-break Custom Action으로 확장하고, Agent별 Runtime Blackboard로 4종 Unit의 상태를 독립 관리했습니다.</p><div class="tags"><span>Unity Behavior</span><span>AR Foundation</span><span>ARCore</span></div><a class="text-link" href="#case-ar">AI · AR 구조 보기 ↓</a></div></article>
+            <article class="project-tile" data-project-card data-reveal><div class="tile-image"><img src="assets/p41_01_Image228.jpg" alt="네트워크 이동 동기화 테스트 화면" /><span>04</span></div><div class="tile-body"><p class="project-topline"><span>Network</span><span>Personal R&amp;D</span></p><h3>IOCP Network</h3><p>0.5초 주기 현재 위치 전송을 NavMesh 이동 의미에 맞는 클릭 목적지 이벤트 전송으로 재설계했습니다.</p><div class="tags"><span>TCP</span><span>SocketAsyncEventArgs</span><span>NavMesh</span></div><a class="text-link" href="#case-network">동기화 흐름 보기 ↓</a></div></article>
+            <article class="project-tile data-tile" data-project-card data-reveal><div class="data-visual" aria-hidden="true"><div class="db-table"><b>BOOK</b><span>BookID · PK</span><span>Period</span><span>WeekSum</span></div><div class="db-relation"><i></i><strong>1 : N</strong><i></i></div><div class="db-table"><b>DIARY</b><span>DiaryID · PK</span><span>BookID · FK</span><span>Log · Date</span></div><em>05</em></div><div class="tile-body"><p class="project-topline"><span>Data</span><span>Game Jam</span></p><h3>Soul Gemstone</h3><p>평면 JSON 로그를 Book–Diary 1:N SQLite 스키마로 재설계하고, BookID 조회로 DB 행을 중첩 객체 그래프로 복원했습니다.</p><div class="tags"><span>SQLite</span><span>JSON</span><span>Data Mapping</span></div><a class="text-link" href="#case-data">데이터 모델 보기 ↓</a></div></article>
           </div>
         </div>
       </section>
 
-      <section id="contact" class="contact section" data-section="contact" data-reveal>
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2>Han JongHun</h2>
-          <p>청강문화산업대학교 게임 콘텐츠 스쿨 / 프로그래밍 전공</p>
+      <section id="cases" class="cases section" data-section="cases" aria-labelledby="cases-title">
+        <div class="section-head light" data-reveal><div><p class="section-label">Evidence-based cases</p><h2 id="cases-title">AS-IS에서<br />TO-BE까지.</h2></div><p>탭을 선택하면 각 프로젝트의 핵심 판단과 코드 근거, 현재 한계를 함께 볼 수 있습니다.</p></div>
+        <div class="case-shell" data-reveal>
+          <div class="case-tabs" role="tablist" aria-label="프로젝트 사례 선택">
+            <button id="tab-distoria" role="tab" aria-selected="true" aria-controls="case-distoria" data-case-tab="distoria"><span>01</span>DISTORIA</button>
+            <button id="tab-dododoit" role="tab" aria-selected="false" aria-controls="case-dododoit" data-case-tab="dododoit"><span>02</span>DODODOIT!</button>
+            <button id="tab-ar" role="tab" aria-selected="false" aria-controls="case-ar" data-case-tab="ar"><span>03</span>AR AutoBattler</button>
+            <button id="tab-network" role="tab" aria-selected="false" aria-controls="case-network" data-case-tab="network"><span>04</span>IOCP Network</button>
+            <button id="tab-data" role="tab" aria-selected="false" aria-controls="case-data" data-case-tab="data"><span>05</span>Soul Gemstone</button>
+          </div>
+          <div class="case-panels">
+            <article id="case-distoria" class="case-panel is-active" role="tabpanel" aria-labelledby="tab-distoria" data-case-panel="distoria">
+              <div class="case-header"><span>Camera Feedback Architecture</span><h3>효과 계산보다 먼저,<br />적용 지점을 분리했습니다.</h3></div>
+              <div class="case-journey"><div><span>AS-IS</span><p>폭발 Shake와 사격 Shake가 같은 상태와 Transform 복귀 경로를 공유해 한 효과가 다른 효과의 Restore를 막았습니다.</p></div><div><span>DECISION</span><p>효과마다 수명과 복귀 조건이 다르므로 Effect Flag뿐 아니라 실제 Transform Pivot도 분리했습니다.</p></div><div><span>TO-BE</span><p>Explosion · Weapon Shake · Bobbing · Recoil이 각자 Pivot에 적용되어 독립적으로 종료하고 복귀합니다.</p></div></div>
+              <div class="architecture camera-architecture" aria-label="카메라 피벗 계층"><span>Lean</span><i>↓</i><span>Spring</span><i>↓</i><span>Bobbing</span><i>↓</i><span class="accent">Explosion Shake</span><i>↓</i><span>Aim</span><i>↓</i><span class="accent">Weapon Shake</span><i>↓</i><span>Move Recoil</span></div>
+              <div class="case-footer"><p><b>Evidence</b> `13418a3b` 폭발·사격 Shake 분리 / Recoil.cs / CameraEffectManager</p><p><b>Limit</b> HeadBobbing의 Quaternion 성분 직접 수정은 후속 개선이 필요합니다.</p></div>
+            </article>
+            <article id="case-dododoit" class="case-panel" role="tabpanel" aria-labelledby="tab-dododoit" data-case-panel="dododoit" hidden>
+              <div class="case-header"><span>Controlled Motion</span><h3>자유 물리의 재미를<br />레벨이 제어할 수 있는 궤적으로.</h3></div>
+              <div class="case-journey"><div><span>AS-IS</span><p>SpringJoint는 연결 순간 거리, 속도, hit point에 따라 결과가 달라 자동 달리기 레벨의 착지 타이밍을 맞추기 어려웠습니다.</p></div><div><span>DECISION</span><p>Rope 감각은 유지하되 속도 56, 반경 20, 초당 90° 회전을 명시해 결과 변수를 제한했습니다.</p></div><div><span>TO-BE</span><p>Enter → Grappling → Exit 상태를 Camera · Sound · Animation이 공유하고 실제 레벨 Edge Case를 단계별로 수정할 수 있게 됐습니다.</p></div></div>
+              <div class="architecture rope-architecture" aria-label="로프 상태 전환"><span><b>ENTER</b><small>Rope shot · Align · FMOD 0/1</small></span><i>→</i><span class="accent"><b>SWING</b><small>Fixed radius · Local axis · FMOD 2</small></span><i>→</i><span><b>EXIT</b><small>Boost · Direction restore · FMOD 3</small></span></div>
+              <div class="case-footer"><p><b>Evidence</b> `1ff69ecb` → `51c040b8` → `a59070ce` → `c0247122`</p><p><b>Limit</b> Target 우선순위 정렬과 일부 하드코딩된 물리 값은 개선 여지입니다.</p></div>
+            </article>
+            <article id="case-ar" class="case-panel" role="tabpanel" aria-labelledby="tab-ar" data-case-panel="ar" hidden>
+              <div class="case-header"><span>Reusable Behavior</span><h3>Graph는 공유하고,<br />판단 상태는 Agent마다 독립적으로.</h3></div>
+              <div class="case-journey"><div><span>AS-IS</span><p>기본 Find Closest With Tag로는 최대 체력이 다른 직업 사이의 회복 우선순위를 표현할 수 없었습니다.</p></div><div><span>DECISION</span><p>Health / MaxHealth 비율을 1순위로, 같은 비율이면 거리를 tie-break로 사용하는 Custom Action을 만들었습니다.</p></div><div><span>TO-BE</span><p>4종 전투 Unit은 같은 Graph를 공유하면서 Runtime Graph와 Blackboard의 Self · Target · State는 각자 유지합니다.</p></div></div>
+              <div class="architecture ai-architecture" aria-label="행동 그래프 재사용 구조"><span class="accent"><b>Graph Asset</b><small>Chase / Attack template</small></span><i>→</i><span><b>Runtime × 4</b><small>Warrior · Archer · Mage · Tank</small></span><i>→</i><span><b>Blackboard</b><small>Self · Target · State</small></span></div>
+              <div class="case-footer"><p><b>AR Flow</b> Plane Raycast → Battlefield 배치 → Confirm → NavMesh 전투</p><p><b>Limit</b> Healer의 실제 회복은 선택 Target 단일 치료가 아니라 범위형 Heal입니다.</p></div>
+            </article>
+            <article id="case-network" class="case-panel" role="tabpanel" aria-labelledby="tab-network" data-case-panel="network" hidden>
+              <div class="case-header"><span>Semantic Synchronization</span><h3>더 자주 보내는 대신,<br />무엇을 보낼지 다시 정의했습니다.</h3></div>
+              <div class="case-journey"><div><span>AS-IS</span><p>현재 위치를 0.5초마다 보냈지만 수신 측은 그 좌표를 Transform 보정이 아닌 NavMesh 목적지로 사용했습니다.</p></div><div><span>DECISION</span><p>수신 로직의 의미에 맞춰 클릭한 Raycast hit.point를 입력 이벤트 시점에 전송했습니다.</p></div><div><span>TO-BE</span><p>서버가 목적지를 ID 기반으로 브로드캐스트하고 각 Client가 같은 좌표에 SetDestination을 적용합니다.</p></div></div>
+              <div class="architecture network-architecture" aria-label="목적지 동기화 흐름"><span><b>CLICK</b><small>Raycast hit.point</small></span><i>→</i><span class="accent"><b>SERVER</b><small>P:ID,x,y,z · Broadcast</small></span><i>→</i><span><b>CLIENTS</b><small>NavMesh.SetDestination</small></span></div>
+              <div class="case-footer"><p><b>Evidence</b> `5bb4d1f` 주기 전송 → `3926262` 목적지 이벤트 전송</p><p><b>Limit</b> 트래픽 측정이 없어 “최적화”가 아니라 “동기화 의미 재설계”로 표현합니다.</p></div>
+            </article>
+            <article id="case-data" class="case-panel" role="tabpanel" aria-labelledby="tab-data" data-case-panel="data" hidden>
+              <div class="case-header"><span>Relational Data Mapping</span><h3>평면 로그를 관계로,<br />관계형 행을 객체 그래프로.</h3></div>
+              <div class="case-journey"><div><span>AS-IS</span><p>DailyLogData 평면 목록이 문자열 logGroup에 의존해 부모 Book의 속성과 여러 Diary의 관계를 독립적으로 다루지 못했습니다.</p></div><div><span>DECISION</span><p>BookID PK와 Diary의 BookID 관계를 설계하고 런타임 Book 객체의 Diary 리스트를 부모·자식 행으로 분해했습니다.</p></div><div><span>TO-BE</span><p>Book 행을 먼저 객체화한 뒤 BookID로 Diary를 조회해 List&lt;BookData&gt; 내부의 Diary 리스트를 복원합니다.</p></div></div>
+              <div class="architecture data-architecture" aria-label="데이터 객체 복원 흐름"><span><b>BOOK ROW</b><small>BookID · weekly fields</small></span><i>→</i><span class="accent"><b>WHERE BookID</b><small>child query</small></span><i>→</i><span><b>OBJECT GRAPH</b><small>BookData + List&lt;DiaryData&gt;</small></span></div>
+              <div class="case-footer"><p><b>Evidence</b> Book–Diary 1:N schema / LoadBookData / LoadDiaryDataForBook</p><p><b>Limit</b> 현재 SQLite 흐름은 샘플 데모이며 Android 기기 실행 증거는 별도로 필요합니다.</p></div>
+            </article>
+          </div>
         </div>
-        <address class="contact-links">
-          <a href="mailto:duckbaee23@gmail.com">duckbaee23@gmail.com</a>
-          <a href="tel:+821034367072">010-3436-7072</a>
-          <a href="https://github.com/DuckBaee">GitHub: DuckBaee</a>
-        </address>
+      </section>
+
+      <section id="approach" class="approach section" data-section="approach" aria-labelledby="approach-title">
+        <div class="section-head" data-reveal><div><p class="section-label">How I work</p><h2 id="approach-title">프로토타입에서<br />출시까지의 루프.</h2></div><p>구조를 먼저 자랑하지 않습니다. 플레이 결과를 확인하고, 문제가 반복될 때 책임과 데이터를 다시 나눕니다.</p></div>
+        <ol class="process" data-reveal><li><span>01</span><strong>Prototype</strong><p>가장 빠른 수단으로 핵심 재미와 기술 가능성을 확인합니다.</p></li><li><span>02</span><strong>Observe</strong><p>재현되는 실패 조건과 구현의 의미 불일치를 찾습니다.</p></li><li><span>03</span><strong>Redesign</strong><p>상태, 데이터, 적용 지점, 전송 단위를 다시 정의합니다.</p></li><li><span>04</span><strong>Integrate</strong><p>Camera · Sound · UI · Level과 하나의 플레이 흐름으로 연결합니다.</p></li><li><span>05</span><strong>Verify</strong><p>코드·Git·영상으로 결과와 한계를 함께 남깁니다.</p></li></ol>
+        <div class="capability-grid" data-reveal><div><span>Gameplay</span><strong>Action / State / Movement</strong><p>KCC, Rigidbody, NavMesh와 상태 생명주기</p></div><div><span>Feedback</span><strong>Camera / Recoil / Sound</strong><p>Cinemachine, AnimationCurve, FMOD</p></div><div><span>Systems</span><strong>Data / Loading / AI</strong><p>ScriptableObject, SQLite, Unity Behavior</p></div><div><span>Network</span><strong>TCP / IOCP Flow</strong><p>ID 기반 broadcast와 Client 적용</p></div></div>
+      </section>
+
+      <section class="media section" aria-labelledby="media-title">
+        <div class="media-heading" data-reveal><p class="section-label">Selected media</p><h2 id="media-title">코드가 만든 움직임을<br />영상으로 확인하세요.</h2></div>
+        <div class="media-links" data-reveal><a href="https://youtu.be/0YSdgVRUTRg?si=qb93gIjcvQMVFv1p" target="_blank" rel="noreferrer"><span>01 · DISTORIA</span><strong>졸업작품 시연 영상</strong><i>↗</i></a><a href="https://youtu.be/cFRcEqi2p98?si=Ut_l6OMA-guHJvP-" target="_blank" rel="noreferrer"><span>02 · DODODOIT!</span><strong>Rope Swing Gameplay</strong><i>↗</i></a><a href="https://youtu.be/3WOTS8957QI?si=dC9m4plc5OQhE6wi" target="_blank" rel="noreferrer"><span>03 · AR</span><strong>AutoBattler Play</strong><i>↗</i></a><a href="https://youtu.be/gHMwJ_-S5NI?si=hZaYgQnQW_qQiZEr" target="_blank" rel="noreferrer"><span>04 · NETWORK</span><strong>Chat & Movement Sync</strong><i>↗</i></a></div>
+      </section>
+
+      <section id="contact" class="contact section" data-section="contact">
+        <div class="contact-orbit" aria-hidden="true"><span>AVAILABLE</span></div>
+        <div class="contact-copy" data-reveal><p class="section-label">Contact</p><h2>좋은 플레이는<br />좋은 질문에서 시작됩니다.</h2><p>Unity 클라이언트 프로그래머 한종훈입니다.<br />프로젝트와 구현에 관한 질문을 기다립니다.</p></div>
+        <div class="contact-links" data-reveal><a href="mailto:duckbaee23@gmail.com"><span>Email</span><strong>duckbaee23@gmail.com</strong><i>↗</i></a><a href="https://github.com/DuckBaee" target="_blank" rel="noreferrer"><span>GitHub</span><strong>github.com/DuckBaee</strong><i>↗</i></a><a href="tel:+821034367072"><span>Phone</span><strong>010-3436-7072</strong><i>↗</i></a></div>
       </section>
     </main>
-
+    <footer><span>© 2026 Han JongHun</span><span>Unity Client Programmer Portfolio</span><a href="#top">Back to top ↑</a></footer>
     <script src="script.js"></script>
   </body>
 </html>

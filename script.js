@@ -1,85 +1,80 @@
 const header = document.querySelector("[data-header]");
 const progress = document.querySelector("[data-progress]");
-const parallaxImage = document.querySelector("[data-parallax]");
-const revealItems = document.querySelectorAll("[data-reveal]");
-const navLinks = document.querySelectorAll("[data-nav-link]");
-const sections = document.querySelectorAll("[data-section]");
-const tiltItems = document.querySelectorAll("[data-tilt]");
+const reveals = [...document.querySelectorAll("[data-reveal]")];
+const navLinks = [...document.querySelectorAll("[data-nav-link]")];
+const sections = [...document.querySelectorAll("[data-section]")];
+const tabs = [...document.querySelectorAll("[data-case-tab]")];
+const panels = [...document.querySelectorAll("[data-case-panel]")];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const syncHeader = () => {
-  header.classList.toggle("is-scrolled", window.scrollY > 24);
-};
-
-const syncProgress = () => {
+const updateChrome = () => {
+  const scrollTop = window.scrollY;
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const amount = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-  progress.style.setProperty("--progress", amount.toFixed(4));
-};
+  progress.style.setProperty("--progress", maxScroll > 0 ? (scrollTop / maxScroll).toFixed(4) : 0);
+  header.classList.toggle("is-scrolled", scrollTop > 24);
 
-const syncHero = () => {
-  if (!parallaxImage || prefersReducedMotion) return;
-  const shift = Math.min(window.scrollY * 0.12, 72);
-  parallaxImage.style.setProperty("--hero-shift", `${shift}px`);
-};
-
-const syncNav = () => {
-  let currentId = "";
-
+  let current = "";
   sections.forEach((section) => {
     const rect = section.getBoundingClientRect();
-    if (rect.top <= 150 && rect.bottom >= 150) {
-      currentId = section.id;
-    }
+    if (rect.top <= 150 && rect.bottom > 150) current = section.id;
   });
-
-  navLinks.forEach((link) => {
-    link.classList.toggle("is-active", link.getAttribute("href") === `#${currentId}`);
-  });
+  navLinks.forEach((link) => link.classList.toggle("is-active", link.hash === `#${current}`));
 };
 
-const syncPage = () => {
-  syncHeader();
-  syncProgress();
-  syncHero();
-  syncNav();
+const activateCase = (name, focus = false) => {
+  const activeTab = tabs.find((tab) => tab.dataset.caseTab === name);
+  if (!activeTab) return;
+
+  tabs.forEach((tab) => {
+    const selected = tab === activeTab;
+    tab.setAttribute("aria-selected", selected ? "true" : "false");
+    tab.tabIndex = selected ? 0 : -1;
+  });
+  panels.forEach((panel) => {
+    const selected = panel.dataset.casePanel === name;
+    panel.hidden = !selected;
+    panel.classList.toggle("is-active", selected);
+  });
+  if (focus) activeTab.focus();
 };
 
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.16 },
-  );
-
-  revealItems.forEach((item) => revealObserver.observe(item));
-} else {
-  revealItems.forEach((item) => item.classList.add("is-visible"));
-}
-
-tiltItems.forEach((item) => {
-  item.addEventListener("pointermove", (event) => {
-    if (prefersReducedMotion) return;
-    const rect = item.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 100;
-    const y = ((event.clientY - rect.top) / rect.height) * 100;
-    item.style.setProperty("--mx", `${x.toFixed(2)}%`);
-    item.style.setProperty("--my", `${y.toFixed(2)}%`);
-  });
-
-  item.addEventListener("pointerleave", () => {
-    item.style.setProperty("--mx", "50%");
-    item.style.setProperty("--my", "50%");
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => activateCase(tab.dataset.caseTab));
+  tab.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    let next = index;
+    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+    if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = tabs.length - 1;
+    activateCase(tabs[next].dataset.caseTab, true);
   });
 });
 
-window.addEventListener("scroll", syncPage, { passive: true });
-window.addEventListener("resize", syncPage);
-syncPage();
+document.querySelectorAll('a[href^="#case-"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const name = link.hash.replace("#case-", "");
+    if (!tabs.some((tab) => tab.dataset.caseTab === name)) return;
+    event.preventDefault();
+    activateCase(name);
+    document.querySelector("#cases").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+  });
+});
+
+if ("IntersectionObserver" in window && !reducedMotion) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach((element) => observer.observe(element));
+} else {
+  reveals.forEach((element) => element.classList.add("is-visible"));
+}
+
+window.addEventListener("scroll", updateChrome, { passive: true });
+window.addEventListener("resize", updateChrome);
+updateChrome();
