@@ -29,9 +29,9 @@ function esc(str = "") {
 async function init() {
   try {
     const [profile, projects, devlogs] = await Promise.all([
-      fetch("data/profile.json").then((r) => r.json()),
-      fetch("data/projects.json").then((r) => r.json()),
-      fetch("data/devlogs.json").then((r) => r.json())
+      fetch("data/profile.json", { cache: "no-cache" }).then((r) => r.json()),
+      fetch("data/projects.json", { cache: "no-cache" }).then((r) => r.json()),
+      fetch("data/devlogs.json", { cache: "no-cache" }).then((r) => r.json())
     ]);
     state.profile = profile;
     state.projects = [...projects].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));

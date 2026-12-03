@@ -26,17 +26,17 @@
     {
       "value": "1시간 45분",
       "label": "샷건 반동 피드백 → 팀 공유",
-      "detail": "디스토리아 정기 빌드 · SO 데이터 분리 기반"
+      "detail": "디스토리아 정기 빌드 · SO 분리"
     },
     {
       "value": "7일",
-      "label": "로프 첫 시연 → 제작용 빌드 전달",
-      "detail": "두두두잇! · 익일 기획팀 레벨 제작 착수"
+      "label": "로프 첫 시연 → 제작용 빌드",
+      "detail": "두두두잇! · 익일 레벨 제작 착수"
     },
     {
       "value": "-67.5%",
       "label": "Draw Call 13.5k → 4.4k",
-      "detail": "Frame Time -62.3% · Shadow -75.2% (Unity 6 실측)"
+      "detail": "Frame -62.3% · Shadow -75.2%"
     }
   ],
   "strengths": [

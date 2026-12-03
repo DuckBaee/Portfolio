@@ -26,13 +26,13 @@
       "store": "https://store.onstove.com/games/102916"
     },
     "gallery": [
-      { "src": "assets/images/distoria-combat.jpg", "caption": "인게임 전투 화면 · 1인칭 무기 반동·피격 표시·이동 전투" },
-      { "src": "assets/images/distoria-profiler-before.png", "caption": "Unity 6 Profiler BEFORE (d75fbe8) · CPU 25.98ms · GC 232B" },
-      { "src": "assets/images/distoria-profiler-after.png", "caption": "Unity 6 Profiler AFTER (8836989) · CPU 9.70ms · GC 0B" },
-      { "src": "assets/images/distoria-stats-before.png", "caption": "View_0 Statistics BEFORE · 43.2 FPS · Batches 7,636 · Shadow 11,431" },
-      { "src": "assets/images/distoria-stats-after.png", "caption": "View_0 Statistics AFTER · 113.2 FPS · Batches 1,590 · Shadow 2,205" },
+      { "src": "assets/images/distoria-combat.jpg", "caption": "인게임 전투 화면 · 무기 반동·피격 표시·이동 전투" },
+      { "src": "assets/images/distoria-profiler-before.png", "caption": "Profiler BEFORE (d75fbe8) · CPU 25.98ms · GC 232B" },
+      { "src": "assets/images/distoria-profiler-after.png", "caption": "Profiler AFTER (8836989) · CPU 9.70ms · GC 0B" },
+      { "src": "assets/images/distoria-stats-before.png", "caption": "View_0 BEFORE · 43.2 FPS · Batches 7,636 · Shadow 11,431" },
+      { "src": "assets/images/distoria-stats-after.png", "caption": "View_0 AFTER · 113.2 FPS · Batches 1,590 · Shadow 2,205" },
       { "src": "assets/images/distoria-shake-before.jpg", "caption": "수정 전 · 폭발 종료 후 시야 기울어짐 잔존" },
-      { "src": "assets/images/distoria-shake-after.jpg", "caption": "수정 후 · 3단계 피벗 분리로 폭발만 복원, 연사 흔들림 유지" }
+      { "src": "assets/images/distoria-shake-after.jpg", "caption": "수정 후 · 3단계 피벗 분리로 폭발만 독립 복원" }
     ],
     "cases": [
       {
@@ -44,7 +44,7 @@
       {
         "title": "4단계 물리 스프링 반동 & 1시간 45분 피드백 루프",
         "problem": "단순 Lerp 보간의 기계적 타격감 한계 및 정기 빌드 테스트 시 아트 팀원의 좌우 시야 흔들림 피로·샷건 타격감 부족 지적",
-        "solution": "RecoilData SO에 6축 Force·반감기·주기 분리 · 발사 시 KICK+Noise+Curve 가산 후 SpringDamping 탄성 복귀 · 무기 충격과 시야 진동 독립 튜닝",
+        "solution": "RecoilData SO에 6축 Force·반감기·주기 분리 · KICK+Noise+Curve 가산 후 SpringDamping 복귀 · 무기 충격·시야 진동 독립 튜닝",
         "metric": "피드백 접수(14:14) → 커밋(15:40) → 팀 공유(15:59) 총 1시간 45분 완료"
       },
       {
@@ -62,7 +62,7 @@
       {
         "title": "Unity 6 그래픽스 3축 최적화 (실측 프로파일링)",
         "problem": "Stage01 실시간 조명 216개·Shadow Caster 평균 14,243(최대 66,059)·Draw Calls 13,490으로 60fps(16.6ms) 예산 초과",
-        "solution": "① 실시간 조명 216→11개(-94.9%) 축소·정적 라이트맵 6장 베이크 ② 실내 벽체 오클루전 컬링 ③ Reflection Probe→Cubemap 대체 및 불필요 그림자 캐스팅 제거",
+        "solution": "① 실시간 조명 216→11개(-94.9%)·라이트맵 6장 베이크 ② 실내 오클루전 컬링 ③ Cubemap 대체 및 불필요 그림자 제거",
         "metric": "Draw Calls -67.5% · SetPass -80.2% · 6시점 평균 GPU 17.29→6.52ms (-62.3%) · 1% Low 24.62→11.55ms · View_0 CPU 25.98→9.70ms · GC 232B→0B (Unity 6000.2.9f1, RTX 4080, 7950X3D)"
       }
     ],

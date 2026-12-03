@@ -110,7 +110,7 @@
       "부상 정도 동률 아군 다수 존재 시 힐러 이동 경로 비효율 발생"
     ],
     "action": [
-      "1순위 Health/MaxHealth 최저 비율, 2순위 Mathf.Approximately 동률 시 최단 거리 선정",
+      "1순위 체력 비율(Health/MaxHealth) 최저 · 2순위 동률 시 최단 거리 선정",
       "FindAllyWithLowestHealthRatio Custom Action 및 Runtime Blackboard 연동"
     ],
     "takeaway": [
