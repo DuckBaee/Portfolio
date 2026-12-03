@@ -15,9 +15,9 @@
     "thumbnail": "assets/images/distoria-hero.jpg",
     "summary": "고속 이동·사격 기반 3D 로그라이크 FPS · KCC 이동 아키텍처 리팩터링, 4단계 스프링 반동, 3단계 피벗 카메라 분리, 5단 Additive 씬 로딩, FMOD 에디터 자동화, Unity 6 그래픽스 3축 최적화 주도",
     "metrics": [
-      { "label": "Draw Calls", "value": "13,490 → 4,387 (-67.5%)" },
-      { "label": "GPU Frame Time", "value": "17.29 → 6.52ms (-62.3%)" },
-      { "label": "Shadow Casters", "value": "14,243 → 3,539 (-75.2%)" },
+      { "label": "렌더링 최적화 (Unity 6)", "value": "Draw Call -67.5% · Frame -62.3%" },
+      { "label": "책임 분리 구조화", "value": "KCC·3단 피벗·5단 씬·FMOD 자동화" },
+      { "label": "Shadow · GC 실측", "value": "Shadow -75.2% · View_0 GC 232B→0B" },
       { "label": "피드백 루프", "value": "접수 → 팀 공유 1시간 45분" }
     ],
     "links": {
@@ -97,10 +97,10 @@
     "thumbnail": "assets/images/dododoit-hero.jpg",
     "summary": "입체 코스 3D 로프 러닝 액션 · 물리 SpringJoint의 착지 편차를 결정론적 고정 반경 스윙으로 전환, 3단계 상태 분리·로컬 내적 코너 탐색·기획자 레벨 키트 및 수치 조절 UI 구축",
     "metrics": [
-      { "label": "제작 빌드 전달", "value": "첫 시연 → 7일 만 기획 착수" },
-      { "label": "스윙 궤적", "value": "진입 거리 편차 0화 (0.35초 착지)" },
-      { "label": "상태 분리", "value": "단일 혼재 → 3단계 독립 모듈" },
-      { "label": "코너 블로커 대응", "value": "새벽 문의 → 당일 10시간 반영" }
+      { "label": "로프 구조화", "value": "고정 반경 스윙 · 3단계 상태패턴 분리" },
+      { "label": "협업 · 대응 속도", "value": "7일 제작 빌드 · 코너 당일(10h) 반영" },
+      { "label": "스윙 궤적 검증", "value": "진입 거리 편차 0화 (0.35초 착지)" },
+      { "label": "코너 탐지 전환", "value": "월드 Z → 로컬 내적(Dot > 0)" }
     ],
     "links": {
       "github": "https://github.com/DuckBaee/DoDoDoIt-Grappling",
@@ -157,9 +157,9 @@
     "thumbnail": "assets/images/ar-placement.jpg",
     "summary": "AR 평면 전장 배치·캡슐 투척 소환 기반 모바일 자동 전투 · 제어 흐름(공용 Graph 1개)과 개체 상태(Runtime Blackboard) 분리, Custom Action 기반 2단계 힐러 타깃 규칙 구현",
     "metrics": [
-      { "label": "AI 재사용성", "value": "5직업 공용 Behavior Graph 1개" },
-      { "label": "소환 안정성", "value": "캡슐 중복 소환 0건 (_isSpawned)" },
-      { "label": "힐러 판정", "value": "체력 비율 1순위 → 최단 거리 2순위" }
+      { "label": "공용 AI 구조화", "value": "5직업 공용 Graph 1개 · 개별 BB 분리" },
+      { "label": "힐러 타깃 규칙", "value": "체력 비율 1순위 · 동률 최단 거리" },
+      { "label": "소환 안정성", "value": "캡슐 중복 소환 0건 (_isSpawned)" }
     ],
     "links": {
       "github": "https://github.com/DuckBaee/AR-Autobattler",
@@ -204,9 +204,9 @@
     "thumbnail": "assets/images/tcp-sync.png",
     "summary": "C# SocketAsyncEventArgs 서버·Unity NavMesh 클라이언트 멀티플레이 데모 · 0.5초 주기 현재 위치 전송을 클릭당 1회 목적지 이벤트로 통일, Late Join 초기 생성 및 채팅·퇴장 단일 ID 일원화",
     "metrics": [
-      { "label": "패킷 전송량", "value": "10초 이동 20회 → 1회 (-95%)" },
-      { "label": "동기화 정합", "value": "송신·수신 좌표 의미 100% 통일" },
-      { "label": "Late Join", "value": "신규 접속 시 서버 보관 ID·좌표 즉시 동기화" }
+      { "label": "패킷 최적화", "value": "10초 이동 20회 → 1회 (-95%)" },
+      { "label": "프로토콜 구조화", "value": "목적지 이벤트화 · Late Join ID 통일" },
+      { "label": "확장 설계", "value": "이동 UDP+시퀀스 · 채팅/퇴장 TCP 분리" }
     ],
     "links": {
       "github": "https://github.com/DuckBaee/TCP-Destination-Sync",
@@ -244,9 +244,9 @@
     "thumbnail": "assets/images/unity-room-editor.png",
     "summary": "셀 범위 편집→포털 정렬→DFS·백트래킹 맵 생성기→AABB Broad Phase 최적화→UI Toolkit 통합 Room Editor 확장 · AI 작성 코드 포함 사실과 본인 설계·검증 범위 투명 공개",
     "metrics": [
-      { "label": "생성 시간 (당시 측정)", "value": "6.595초 → 0.601초 (약 11배)" },
-      { "label": "충돌 검사 진입", "value": "약 4,443만 → 339만 회" },
-      { "label": "회귀 테스트", "value": "생성 회귀 검사 40/40 PASS" }
+      { "label": "AABB 최적화 (당시)", "value": "생성 6.59→0.60s(11배) · 회귀 40/40" },
+      { "label": "생성·툴 구조화", "value": "DFS·복구 · UI Toolkit 통합 에디터" },
+      { "label": "충돌 검사 진입", "value": "약 4,443만 → 339만 회 (-92.4%)" }
     ],
     "links": {
       "github": "https://github.com/DuckBaee/Unity-Room-Editor"
@@ -284,8 +284,8 @@
     "thumbnail": "",
     "summary": "logGroup 문자열 구분 단일 JSON 목록을 BookData 1:N DiaryData SQLite 테이블로 재설계 · 저장 시 부모·자식 행 분해 및 로드 시 BookID 기준 C# 객체 그래프 재구성 구현",
     "metrics": [
-      { "label": "데이터 모델", "value": "단일 JSON → SQLite Book 1:N Diary" },
-      { "label": "복원 구조", "value": "BookID 기준 C# 객체 그래프 자동 재구성" }
+      { "label": "데이터 모델 전환", "value": "단일 JSON → SQLite Book 1:N" },
+      { "label": "객체 복원 구조화", "value": "BookID 기준 C# 객체 그래프 복원" }
     ],
     "links": {
       "github": "https://github.com/DuckBaee/SoulGemstone-Data"
