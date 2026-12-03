@@ -202,6 +202,11 @@ function renderDevlogFilters() {
   ].join("");
 }
 
+function toBulletList(val) {
+  const arr = Array.isArray(val) ? val : [val];
+  return `<ul class="devlog-ul">${arr.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
+}
+
 function renderDevlogs() {
   const list =
     state.devlogFilter === "all"
@@ -213,17 +218,19 @@ function renderDevlogs() {
       (d) => `
       <article class="devlog-card">
         <div class="devlog-top">
-          <span class="devlog-proj">${esc(d.projectName)}</span>
+          <div class="devlog-top-left">
+            <span class="devlog-proj">${esc(d.projectName)}</span>
+            ${d.highlight ? `<span class="devlog-highlight">${esc(d.highlight)}</span>` : ""}
+          </div>
           <span class="devlog-date">${esc(d.date)}</span>
         </div>
         <h3 class="devlog-title">${esc(d.title)}</h3>
-        <p class="devlog-summary">${esc(d.summary)}</p>
         <div class="devlog-details">
-          <div><strong>문제:</strong> ${esc(d.problem)}</div>
-          <div><strong>전환:</strong> ${esc(d.action)}</div>
-          <div><strong>설계 기준:</strong> ${esc(d.takeaway)}</div>
+          <div class="devlog-row"><span class="devlog-label">문제</span>${toBulletList(d.problem)}</div>
+          <div class="devlog-row"><span class="devlog-label">전환</span>${toBulletList(d.action)}</div>
+          <div class="devlog-row"><span class="devlog-label">기준</span>${toBulletList(d.takeaway)}</div>
         </div>
-        ${d.codeLink ? `<a class="devlog-link" href="${esc(d.codeLink)}" target="_blank" rel="noopener">&lt;/&gt; 관련 코드 보기 ↗</a>` : ""}
+        ${d.codeLink ? `<a class="devlog-link" href="${esc(d.codeLink)}" target="_blank" rel="noopener">&lt;/&gt; 관련 코드 ↗</a>` : ""}
       </article>`
     )
     .join("");
