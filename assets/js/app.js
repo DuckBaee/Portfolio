@@ -48,7 +48,7 @@ async function init() {
   } catch (err) {
     console.error("Portfolio data load failed:", err);
     document.getElementById("projects-grid").innerHTML =
-      `<div class="empty-state">포트폴리오 데이터를 불러오지 못했습니다. 로컬 확인 시 HTTP 서버(예: <code>python -m http.server</code>)로 실행해 주세요.</div>`;
+      `<div class="empty-state">포트폴리오 데이터 로드 실패 · 로컬 확인 시 HTTP 서버(<code>python -m http.server</code>) 실행 필요</div>`;
   }
 }
 
@@ -129,7 +129,7 @@ function renderProjects() {
   const grid = document.getElementById("projects-grid");
   const list = getFilteredProjects();
   if (!list.length) {
-    grid.innerHTML = `<div class="empty-state">조건에 일치하는 프로젝트가 없습니다.</div>`;
+    grid.innerHTML = `<div class="empty-state">조건 일치 프로젝트 없음</div>`;
     return;
   }
 
