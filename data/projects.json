@@ -1,0 +1,308 @@
+[
+  {
+    "id": "distoria",
+    "featured": true,
+    "order": 1,
+    "title": "디스토리아 (DISTORIA)",
+    "subtitle": "1인칭 로그라이크 슈팅 — 이동·사격 손맛과 팀 코어 아키텍처",
+    "period": "2025.01 – 2025.11 (2026 PlayX4 전시)",
+    "team": "16인 팀",
+    "role": "클라이언트 프로그래머 · PM",
+    "status": "released",
+    "statusLabel": "스토브 정식 출시 · PlayX4",
+    "categories": ["gameplay", "architecture"],
+    "stack": ["Unity 6", "C#", "KCC", "FMOD", "URP"],
+    "thumbnail": "assets/images/distoria-hero.jpg",
+    "summary": "빠르게 이동하며 사격하는 3D 로그라이크 FPS입니다. KCC 이동 아키텍처 리팩터링, 4단계 물리 스프링 반동, 3단계 피벗 카메라 분리, 5단 Additive 씬 로딩, FMOD 에디터 자동화, Unity 6 렌더링 3축 최적화까지 핵심 클라이언트 시스템을 주도했습니다.",
+    "metrics": [
+      { "label": "Draw Calls", "value": "13,490 → 4,387 (-67.5%)" },
+      { "label": "GPU Frame Time", "value": "17.29 → 6.52ms (-62.3%)" },
+      { "label": "Shadow Casters", "value": "14,243 → 3,539 (-75.2%)" },
+      { "label": "피드백 루프", "value": "접수 → 팀 공유 1시간 45분" }
+    ],
+    "links": {
+      "github": "https://github.com/DuckBaee/Distoria-Client",
+      "video": "https://www.youtube.com/watch?v=C_0VMI0NAVs",
+      "store": "https://store.onstove.com/games/102916"
+    },
+    "gallery": [
+      { "src": "assets/images/distoria-combat.jpg", "caption": "실제 인게임 전투 — 1인칭 무기 반동·피격 표시·이동 전투" },
+      { "src": "assets/images/distoria-profiler-before.png", "caption": "Unity 6 Profiler BEFORE (d75fbe8) — CPU 25.98ms · GC 232B" },
+      { "src": "assets/images/distoria-profiler-after.png", "caption": "Unity 6 Profiler AFTER (8836989) — CPU 9.70ms · GC 0B" },
+      { "src": "assets/images/distoria-stats-before.png", "caption": "View_0 Statistics BEFORE — 43.2 FPS · Batches 7,636 · Shadow 11,431" },
+      { "src": "assets/images/distoria-stats-after.png", "caption": "View_0 Statistics AFTER — 113.2 FPS · Batches 1,590 · Shadow 2,205" },
+      { "src": "assets/images/distoria-shake-before.jpg", "caption": "폭발·연사 간섭 수정 전 — 폭발 종료 후 시야 기울어짐 잔존" },
+      { "src": "assets/images/distoria-shake-after.jpg", "caption": "3단계 피벗 분리 수정 후 — 폭발만 복원, 연사 흔들림 유지" }
+    ],
+    "cases": [
+      {
+        "title": "KCC 상시 물리/액션 분리 & OCP 확장 아키텍처",
+        "problem": "단일 FSM으로는 달리기+사격, 슬라이딩 중 공중 진입 등 복수 상태 공존·차단 제어가 어렵고 방향·중력 코드 중복 위험 발생.",
+        "solution": "ActionController에서 복수 공존·선행 조건·상호 차단을 일괄 제어하고, 팀 공용 ActionBase 무수정(OCP) 원칙 아래 PlayerActionBase를 확장. 상시 물리(중력·접지)는 PlayerController가 전담.",
+        "metric": "첫 이동 프로토타입 약 2주 공유 · 액션 간 방향·중력 중복 코드 0건."
+      },
+      {
+        "title": "4단계 물리 스프링 반동 & 1시간 45분 피드백 루프",
+        "problem": "단순 Lerp 보간의 기계적 타격감 한계와 정기 빌드 테스트 시 아트 팀원이 제기한 좌우 시야 흔들림 피로·샷건 약함 피드백.",
+        "solution": "RecoilData SO에 6축 Force·반감기·주기를 무기별 분리하고 KICK+Noise+Curve 가산 후 SpringDamping 복귀 파이프라인 구축. 무기 충격과 시야 흔들림을 독립 튜닝.",
+        "metric": "피드백 접수(14:14) → 커밋(15:40) → 팀 공유(15:59) 총 1시간 45분 완료."
+      },
+      {
+        "title": "Flag-Dictionary 카메라 & 3단계 피벗 계층 분리",
+        "problem": "폭발 흔들림 중 총기 연사를 유지하면 동일 피벗의 PerformRestore 간섭으로 폭발 종료 후에도 시야가 원복되지 않는 버그 발생.",
+        "solution": "액션은 Flag만 전달하고 CameraEffectManager가 3유형 생명주기(Duration/Active/State)를 통합 관리. 걸음 → 폭발 → 총기 흔들림 → 메인 카메라로 Transform 피벗 계층 분리.",
+        "metric": "단일 피벗 → 3단계 독립 피벗 계층화 · 중첩 미복귀 재현 0건 (비교 영상 2편 검증)."
+      },
+      {
+        "title": "5단 Additive 씬 로딩 · 3계층 세이브 · FMOD 자동화",
+        "problem": "DontDestroyOnLoad 남발 시 초기화 순서 꼬임, PlayerPrefs·단일 결합 시 포맷 교체 불가, FMOD 뱅크 갱신마다 수동 재입력 병목 및 네이티브 인스턴스 누수 위험.",
+        "solution": "Boot→System→Pool→Player→Level 5단 Additive + HashSet 중복 차단, SaveLoadManager→Converter(ISaver/ILoader)→Handler 3계층 분리, FMODBankImporter 1클릭 에디터 자동화 및 4유형 수명·HashCode O(1) 표면 캐싱 구축.",
+        "metric": "치트 없는 전 구간 세이브 통과 · 무기 스왑 겹침 0건 · 사운드팀 1클릭 자립 파이프라인 정착."
+      },
+      {
+        "title": "Unity 6 그래픽스 3축 최적화 (실측 프로파일링)",
+        "problem": "Stage01 실시간 조명 216개·Shadow Caster 평균 14,243(최대 66,059)·Draw Calls 13,490으로 60fps(16.6ms) 예산 초과.",
+        "solution": "① 실시간 조명 216→11개(-94.9%) 축소 및 정적 라이트맵 6장 베이크 ② 실내 벽체 오클루전 컬링 ③ Reflection Probe→Cubemap 대체 및 불필요 그림자 캐스팅 제거.",
+        "metric": "Draw Calls -67.5% · SetPass -80.2% · 6시점 평균 GPU Frame Time 17.29→6.52ms (-62.3%) · 1% Low 24.62→11.55ms · View_0 CPU 25.98→9.70ms · GC 232B→0B (Unity 6000.2.9f1, RTX 4080, 7950X3D)."
+      }
+    ],
+    "codeLinks": [
+      { "label": "PlayerActionController.cs (L13-60)", "url": "https://github.com/DuckBaee/Distoria-Client/blob/629a505f5ae2b8217fe85b0458201657d5dc7c45/Source/PlayerAction/PlayerActionController.cs#L13-L60" },
+      { "label": "PlayerActionBase.cs (L12-35)", "url": "https://github.com/DuckBaee/Distoria-Client/blob/629a505f5ae2b8217fe85b0458201657d5dc7c45/Source/PlayerAction/Actions/PlayerActionBase.cs#L12-L35" },
+      { "label": "Recoil.cs 발사 킥 (L159-183)", "url": "https://github.com/DuckBaee/Distoria-Client/blob/629a505f5ae2b8217fe85b0458201657d5dc7c45/Evolution/Recoil/03_Polish_67ccf12b/Recoil.cs#L159-L183" },
+      { "label": "CameraEffectManager.cs (L60-100)", "url": "https://github.com/DuckBaee/Distoria-Client/blob/629a505f5ae2b8217fe85b0458201657d5dc7c45/Source/CameraFeedback/CameraEffectManager.cs#L60-L100" },
+      { "label": "ExplosionCameraShake.cs (L18-40)", "url": "https://github.com/DuckBaee/Distoria-Client/blob/629a505f5ae2b8217fe85b0458201657d5dc7c45/Source/CameraFeedback/Effects/ExplosionCameraShake.cs#L18-L40" },
+      { "label": "LoadingManager.cs (L198-209)", "url": "https://github.com/DuckBaee/Distoria-Client/blob/629a505f5ae2b8217fe85b0458201657d5dc7c45/Source/SceneLoading/LoadingManager.cs#L198-L209" },
+      { "label": "FMODBankImporter.cs (L17-38)", "url": "https://github.com/DuckBaee/Distoria-Client/blob/629a505f5ae2b8217fe85b0458201657d5dc7c45/Source/AudioPipeline/Editor/FMODBankImporter.cs#L17-L38" },
+      { "label": "SoundManager.cs (L68-124)", "url": "https://github.com/DuckBaee/Distoria-Client/blob/629a505f5ae2b8217fe85b0458201657d5dc7c45/Source/AudioPipeline/Runtime/SoundManager.cs#L68-L124" }
+    ],
+    "extraVideos": [
+      { "label": "폭발·연사 간섭 수정 전 재현 (17초)", "url": "https://youtu.be/vk6449fbeIA" },
+      { "label": "폭발·연사 피벗 분리 수정 후 (12초)", "url": "https://youtu.be/kcFONI78SMA" }
+    ]
+  },
+  {
+    "id": "dododoit",
+    "featured": true,
+    "order": 2,
+    "title": "두두두잇! (DoDoDoIt!)",
+    "subtitle": "3D 로프 러닝 액션 — 고정 반경 스윙 전환과 7일 기획팀 제작 착수 지원",
+    "period": "2024.09 – 2024.12",
+    "team": "12인 팀",
+    "role": "클라이언트 프로그래머 · TD",
+    "status": "completed",
+    "statusLabel": "12인 팀 · TD",
+    "categories": ["gameplay", "architecture"],
+    "stack": ["Unity", "C#", "Cinemachine", "FMOD", "State Pattern"],
+    "thumbnail": "assets/images/dododoit-hero.jpg",
+    "summary": "달리면서 로프를 걸어 입체 코스를 건너는 3D 러닝 액션입니다. 물리 SpringJoint의 예측 불가한 착지 편차를 결정론적 고정 반경 스윙으로 전환하고, 3단계 상태 분리·로컬 내적 코너 탐색·기획자용 레벨 키트와 수치 조절 UI를 구축했습니다.",
+    "metrics": [
+      { "label": "제작 빌드 전달", "value": "첫 시연 → 7일 만에 기획 착수" },
+      { "label": "스윙 궤적", "value": "진입 거리 편차 0화 (0.35초 착지)" },
+      { "label": "상태 분리", "value": "단일 혼재 → 3단계 독립 모듈" },
+      { "label": "코너 블로커 대응", "value": "새벽 문의 → 당일 10시간 반영" }
+    ],
+    "links": {
+      "github": "https://github.com/DuckBaee/DoDoDoIt-Grappling",
+      "video": "https://www.youtube.com/watch?v=EDBNXEuXbkE"
+    },
+    "gallery": [
+      { "src": "assets/images/dododoit-hero.jpg", "caption": "인게임 러닝·로프 구간 플레이 화면" },
+      { "src": "assets/images/dododoit-exit.jpg", "caption": "5.27초 ExitGrappling 이탈 전환 및 속도 HUD" },
+      { "src": "assets/images/dododoit-land.jpg", "caption": "5.62초 Running 안정 착지 (0.35초 전환 검증)" },
+      { "src": "assets/images/dododoit-swing.jpg", "caption": "스윙 상태 — 로프 라인·SwitchCam 후퇴 시점·이펙트 연동" },
+      { "src": "assets/images/dododoit-corner.jpg", "caption": "90° 꺾이는 코너 구간 로컬 내적 기반 정면 로프 탐지" }
+    ],
+    "cases": [
+      {
+        "title": "SpringJoint(물리) → 고정 반경 스윙(결정론 규칙) 전환",
+        "problem": "달리며 마우스 조준이 리듬을 끊고, SpringJoint가 진입 거리(×0.6)에 의존해 착지점이 매번 흔들려 레벨 난이도 통제 불가.",
+        "solution": "클릭 1회 자동 탐색(OverlapSphere) + 고정 반경(_fixedRadius) 보정 + RotateAround 등속 회전으로 결정론적 궤적 구축.",
+        "metric": "진입 거리 편차 0화 · 고정 카메라 검증 이탈(5.27초)→착지(5.62초) 0.35초 일관화."
+      },
+      {
+        "title": "3단계 생명주기 상태패턴 분리 & SwitchCam 관찰 분리",
+        "problem": "진입·스윙·이탈이 한 클래스에 혼재해 제어 플래그가 급증하고, 카메라 시점 꼬임 및 스윙 종료 후 T포즈 잔존 발생.",
+        "solution": "EnterGrappling(연장) → Grappling(스윙·카메라·사운드) → ExitGrappling(회전 복원·부스터) 3단계 분리 및 SwitchCam 관찰 구조 도입.",
+        "metric": "1개 혼재 상태 → 3개 독립 상태 모듈화 · 이탈 회전 누락·T포즈 해소."
+      },
+      {
+        "title": "월드 Z 비교 → 로컬 forward 내적(Dot > 0) 코너 탐지",
+        "problem": "월드 Z 비교(collider.z > player.z)가 90° 회전 코너에서 깨져 11/15 새벽 기획자 레벨 제작 블로커 발생.",
+        "solution": "탐지 원뿔 내 Vector3.Dot(transform.forward, dir) > 0 전방 선별 + CurveTrigger 연동 회전 축 갱신.",
+        "metric": "새벽 문의(02:11) → 당일 커밋(12:25) 10시간 반영 · 코너 프리팹 2종 지원."
+      }
+    ],
+    "codeLinks": [
+      { "label": "초기 물리 로프 (L67-93)", "url": "https://github.com/DuckBaee/DoDoDoIt-Grappling/blob/3d8265d16dcb7ede1baae5de6f51b158994627f7/Evolution/RopeAction/01_Prototype01/RopeActionWithRunning.cs#L67-L93" },
+      { "label": "고정 반경 스윙 (L104-147)", "url": "https://github.com/DuckBaee/DoDoDoIt-Grappling/blob/3d8265d16dcb7ede1baae5de6f51b158994627f7/Evolution/RopeAction/02_Prototype02/PlayerGrapplingState.cs#L104-L147" },
+      { "label": "SwitchCam.cs (L28-50)", "url": "https://github.com/DuckBaee/DoDoDoIt-Grappling/blob/3d8265d16dcb7ede1baae5de6f51b158994627f7/Source/Camera/SwitchCam.cs#L28-L50" },
+      { "label": "GrapplePointDetector.cs (L84-133)", "url": "https://github.com/DuckBaee/DoDoDoIt-Grappling/blob/3d8265d16dcb7ede1baae5de6f51b158994627f7/Evolution/RopeAction/04_Release/Targeting/GrapplePointDetector.cs#L84-L133" },
+      { "label": "CurveTrigger.cs (L24-40)", "url": "https://github.com/DuckBaee/DoDoDoIt-Grappling/blob/3d8265d16dcb7ede1baae5de6f51b158994627f7/Evolution/RopeAction/04_Release/RotationRope/CurveTrigger.cs#L24-L40" }
+    ]
+  },
+  {
+    "id": "ar-autobattler",
+    "featured": true,
+    "order": 3,
+    "title": "AR 오토배틀러 (AR Autobattler)",
+    "subtitle": "모바일 AR 자동 전투 — 5직업 공용 Behavior Graph와 2단계 힐러 AI",
+    "period": "2024.12",
+    "team": "1인 단독 개발",
+    "role": "클라이언트 · AR · 전투 AI",
+    "status": "completed",
+    "statusLabel": "1인 단독 완주",
+    "categories": ["ai", "gameplay"],
+    "stack": ["Unity 6", "C#", "Unity Behavior", "AR Foundation"],
+    "thumbnail": "assets/images/ar-placement.jpg",
+    "summary": "현실 평면 위에 전장을 배치하고 캡슐 투척으로 아군을 소환하는 모바일 AR 오토배틀러입니다. 제어 흐름(Graph)과 개체 상태(Runtime Blackboard)를 분리해 5개 직업이 공용 그래프 1개를 공유하고, 힐러의 공정한 위급도 판정 규칙을 Custom Action으로 구현했습니다.",
+    "metrics": [
+      { "label": "AI 재사용성", "value": "5직업 공용 Behavior Graph 1개" },
+      { "label": "소환 안정성", "value": "캡슐 중복 소환 0건 (_isSpawned)" },
+      { "label": "힐러 판정", "value": "체력 비율 1순위 → 최단 거리 2순위" }
+    ],
+    "links": {
+      "github": "https://github.com/DuckBaee/AR-Autobattler",
+      "video": "https://www.youtube.com/watch?v=3WOTS8957QI"
+    },
+    "gallery": [
+      { "src": "assets/images/ar-placement.jpg", "caption": "AR 평면 Raycast 전장 배치 및 스와이프 캡슐 소환" },
+      { "src": "assets/images/ar-combat.jpg", "caption": "5직업 사거리 기반 자동 전투 및 힐러 AI 동작" }
+    ],
+    "cases": [
+      {
+        "title": "1:N 공용 Behavior Graph + Runtime Blackboard 분리 & 강화 동기화",
+        "problem": "5직업마다 별도 그래프 작성 시 공통 전투 수정 비용이 5배 증가하고, 상점 강화 시 기존 배치 유닛과 신규 소환 유닛의 스탯 불일치 위험 존재.",
+        "solution": "탐색·추적·공격 흐름은 그래프 1개로 공유하고 사거리·대상은 개별 Runtime Blackboard에 분리. CharacterFactory에서 기존/신규 유닛 모두 ApplyCharacterUpgrade() 자동 적용.",
+        "metric": "5직업 공용 행동 그래프 1개 재사용 · 캡슐 중복 소환 0건."
+      },
+      {
+        "title": "힐러 2단계 타깃 규칙 (체력 비율 정규화 + 동률 최단 거리)",
+        "problem": "탱커(200)와 딜러(100)를 절대 체력으로 비교하면 위급도를 오판하고, 동률 시 힐러 이동 경로가 비효율적으로 흔들림.",
+        "solution": "FindAllyWithLowestHealthRatio Custom Action에서 1순위 Health/MaxHealth 최저 비율, 2순위 Mathf.Approximately 동률 시 최단 거리 아군 선정.",
+        "metric": "30/100(30%) vs 40/200(20%) → 20% 아군 최우선 치료 검증."
+      }
+    ],
+    "codeLinks": [
+      { "label": "FindAllyWithLowestHealthRatio.cs", "url": "https://github.com/DuckBaee/AR-Autobattler/blob/4273b9074544dbd65891bfe600c30313c10748e4/Source/AI/Actions/FindAllyWithLowestHealthRatio.cs" },
+      { "label": "ARObjectPlacement.cs", "url": "https://github.com/DuckBaee/AR-Autobattler/blob/main/Source/AR/ARObjectPlacement.cs" }
+    ]
+  },
+  {
+    "id": "tcp-destination-sync",
+    "featured": true,
+    "order": 4,
+    "title": "TCP 이동 동기화 (TCP Destination Sync)",
+    "subtitle": "C# 소켓 서버 & Unity NavMesh — 목적지 이벤트 동기화로 패킷 95% 절감",
+    "period": "2024.06",
+    "team": "2인 팀",
+    "role": "C# 서버 · Unity 클라이언트",
+    "status": "completed",
+    "statusLabel": "네트워크 프로토타입",
+    "categories": ["network", "architecture"],
+    "stack": ["C#", "SocketAsyncEventArgs", "Unity", "NavMesh", "TCP"],
+    "thumbnail": "assets/images/tcp-sync.png",
+    "summary": "0.5초마다 현재 위치를 전송해 수신 측 NavMesh 목적지 해석과 충돌하던 프로토콜 의미 불일치를 바로잡아, 클릭 이벤트 시 목적지 1회 송신 구조로 전환하고 Late Join 초기 생성·채팅·퇴장을 단일 Player ID로 통일했습니다.",
+    "metrics": [
+      { "label": "패킷 전송량", "value": "10초 이동 20회 → 1회 (-95%)" },
+      { "label": "동기화 정합", "value": "송신·수신 좌표 의미 100% 통일" },
+      { "label": "Late Join", "value": "신규 접속 시 서버 보관 ID·좌표 즉시 동기화" }
+    ],
+    "links": {
+      "github": "https://github.com/DuckBaee/TCP-Destination-Sync",
+      "video": "https://www.youtube.com/watch?v=gHMwJ_-S5NI"
+    },
+    "gallery": [
+      { "src": "assets/images/tcp-sync.png", "caption": "다중 접속 시연 — ID 기반 캐릭터 초기 생성·목적지 동기화·채팅 중계" }
+    ],
+    "cases": [
+      {
+        "title": "좌표 의미 통일 (2Hz 현재위치 → 클릭당 1회 목적지) & 확장 트레이드오프",
+        "problem": "0.5초 주기 현재 위치를 수신 측이 SetDestination 목적지로 해석해 이동 끊김·불일치 발생. 중간 접속자 화면에 기존 캐릭터 공백 발생.",
+        "solution": "클릭 시 hit.point 1회 송신 + 서버 ID별 마지막 좌표 보관 후 Late Join 초기 전달. 실시간 액션 확장 시 HoL Blocking 회피를 위해 이동은 UDP+시퀀스, 채팅·퇴장은 TCP+Heartbeat 분리 설계 정리.",
+        "metric": "10초 이동 기준 20회 → 1회 전송(95% 절감) 및 정지 상태 불필요 패킷 완전 제거."
+      }
+    ],
+    "codeLinks": [
+      { "label": "Client/NetworkManager.cs (L30-35)", "url": "https://github.com/DuckBaee/TCP-Destination-Sync/blob/71633c342a6cfc51446c04505cae916ed7c139cc/Source/Client/NetworkManager.cs#L30-L35" },
+      { "label": "Server/Program.cs Late Join (L193-211)", "url": "https://github.com/DuckBaee/TCP-Destination-Sync/blob/71633c342a6cfc51446c04505cae916ed7c139cc/Source/Server/Program.cs#L193-L211" }
+    ]
+  },
+  {
+    "id": "unity-room-editor",
+    "featured": false,
+    "order": 5,
+    "title": "Procedural Level Generator & Unity Room Editor",
+    "subtitle": "AI 협업 절차적 맵 생성기 · AABB 최적화 · UI Toolkit 통합 제작 툴",
+    "period": "2026.11 (최신 프로젝트)",
+    "team": "개인 · AI 협업 개발",
+    "role": "설계·정책 결정 · 실행 검증 · 통합 툴",
+    "status": "completed",
+    "statusLabel": "최신 툴 · AI 협업",
+    "categories": ["tool", "architecture", "ai"],
+    "stack": ["Unity 6", "C#", "UI Toolkit", "DFS/Backtracking", "AABB"],
+    "thumbnail": "assets/images/unity-room-editor.png",
+    "summary": "첫 주의 셀 범위 표시부터 포털 정렬, 시나리오 기반 DFS·백트래킹 맵 생성기, AABB Broad Phase 충돌 최적화, 공간·아트·포털·규칙을 한 화면에서 다루는 통합 Room Editor까지 확장한 프로젝트입니다. AI 작성 코드 포함 사실과 본인의 설계·검증 범위를 투명하게 공개합니다.",
+    "metrics": [
+      { "label": "생성 시간 (당시 측정)", "value": "6.595초 → 0.601초 (약 11배)" },
+      { "label": "충돌 검사 진입", "value": "약 4,443만 → 339만 회" },
+      { "label": "회귀 테스트", "value": "생성 회귀 검사 40/40 PASS" }
+    ],
+    "links": {
+      "github": "https://github.com/DuckBaee/Unity-Room-Editor"
+    },
+    "gallery": [
+      { "src": "assets/images/unity-room-editor.png", "caption": "UI Toolkit 기반 Unity Room Editor 통합 편집 화면 (예약 공간·아트·포털·규칙)" }
+    ],
+    "cases": [
+      {
+        "title": "셀 조립 → 예약 공간 중심 재설계 & AABB Broad Phase 최적화",
+        "problem": "45도 포털 배치와 회전된 예약 박스 간 정밀 겹침 검사가 시나리오 깊이 증가 시 수천만 회 호출되어 맵 생성 시간 병목 발생.",
+        "solution": "요구사항·명세·수용 기준을 주도 설계하고 AI 구현을 실행 검증으로 교차 확인. 회전 박스 정밀 검사 앞에 AABB Broad Phase 필터를 두고 박스·경계 재사용 및 체크포인트 역순 복구 도입.",
+        "metric": "OFF/ON 80회 당시 측정 평균 생성 시간 6.595s → 0.601s(약 11배), 검사 진입 4,443만→339만 회, Play 중 자동 편입 수정 후 회귀 40/40 PASS."
+      }
+    ],
+    "codeLinks": [
+      { "label": "전체 개발 과정 (PROJECT-HISTORY.md)", "url": "https://github.com/DuckBaee/Unity-Room-Editor/blob/main/docs/PROJECT-HISTORY.md" },
+      { "label": "AI 협업 방식 (AI-WORKFLOW.md)", "url": "https://github.com/DuckBaee/Unity-Room-Editor/blob/main/docs/AI-WORKFLOW.md" },
+      { "label": "최적화 분석 (OPTIMIZATION.md)", "url": "https://github.com/DuckBaee/Unity-Room-Editor/blob/main/docs/OPTIMIZATION.md" }
+    ]
+  },
+  {
+    "id": "soul-gemstone-data",
+    "featured": false,
+    "order": 6,
+    "title": "Soul Gemstone — SQLite 데이터 파이프라인",
+    "subtitle": "JSON 단일 목록에서 SQLite Book:Diary 1:N 관계형 모델 및 객체 그래프 복원",
+    "period": "2024.07",
+    "team": "3인 팀 (모바일 게임잼)",
+    "role": "데이터 저장 · 객체 매핑 · 기록 UI",
+    "status": "completed",
+    "statusLabel": "데이터 아키텍처",
+    "categories": ["data", "architecture"],
+    "stack": ["Unity", "C#", "SQLite", "Android", "ORM Mapping"],
+    "thumbnail": "",
+    "summary": "초기 단일 JSON 목록(logGroup 문자열 구분) 구조를 주간 BookData와 일간 DiaryData의 1:N SQLite 테이블로 재설계하고, 저장 시 부모-자식 행 분해 및 로드 시 관계 ID 기준 C# 객체 그래프 재구성 파이프라인을 구현했습니다.",
+    "metrics": [
+      { "label": "데이터 모델", "value": "단일 JSON → SQLite Book 1:N Diary" },
+      { "label": "복원 구조", "value": "BookID 기준 C# 객체 그래프 자동 재구성" }
+    ],
+    "links": {
+      "github": "https://github.com/DuckBaee/SoulGemstone-Data"
+    },
+    "gallery": [],
+    "cases": [
+      {
+        "title": "JSON 단일 목록 → SQLite 1:N 분해 저장 및 객체 그래프 복원",
+        "problem": "주간 단위 기간·완료 여부·체크리스트 메타데이터가 늘어나면서 logGroup 문자열 기반 단일 JSON 목록 구조의 조회·무결성 유지 한계 발생.",
+        "solution": "BookData(부모)와 DiaryData(자식)를 BookID 외래키로 분리 설계. 저장 시 객체 그래프를 부모·자식 행으로 분해하고, 로드 시 BookID 조회 결과를 BookData._diaryDatas로 재조립.",
+        "metric": "관계형 스키마 전환 및 DB Row → 런타임 C# 객체 그래프 복원 파이프라인 완성."
+      }
+    ],
+    "codeLinks": [
+      { "label": "초기 JSON 프로토타입 (L8-41)", "url": "https://github.com/DuckBaee/SoulGemstone-Data/blob/main/Evolution/01_JSON_Prototype/DailyLogManager.cs#L8-L41" },
+      { "label": "Book/Diary 모델 (Classes.cs)", "url": "https://github.com/DuckBaee/SoulGemstone-Data/blob/main/Source/SQLite/Classes.cs#L7-L61" },
+      { "label": "객체 그래프 저장/복원 (DatabaseManager.cs)", "url": "https://github.com/DuckBaee/SoulGemstone-Data/blob/main/Source/SQLite/DatabaseManager.cs#L112-L232" }
+    ]
+  }
+]

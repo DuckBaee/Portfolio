@@ -1,0 +1,38 @@
+{
+  "id": "new-project-slug",
+  "featured": false,
+  "order": 7,
+  "title": "새 프로젝트명 (New Project)",
+  "subtitle": "한 줄 핵심 소개 — 장르 · 핵심 아키텍처 · 대표 성과",
+  "period": "2026.12 – 진행 중",
+  "team": "개인 개발 (또는 N인 팀)",
+  "role": "클라이언트 프로그래머",
+  "status": "in-progress",
+  "statusLabel": "개발 중 · WIP",
+  "categories": ["gameplay", "architecture"],
+  "stack": ["Unity 6", "C#", "Addressables"],
+  "thumbnail": "assets/images/new-project-hero.jpg",
+  "summary": "프로젝트의 목표, 본인이 직접 설계·구현한 시스템 범위와 기술적 해결 과제를 2~3문장으로 요약합니다.",
+  "metrics": [
+    { "label": "핵심 지표 1", "value": "Before → After (-XX%)" },
+    { "label": "핵심 지표 2", "value": "측정 환경 / 검증 수치" }
+  ],
+  "links": {
+    "github": "https://github.com/DuckBaee/YOUR-REPO",
+    "video": "https://www.youtube.com/watch?v=YOUR-VIDEO-ID"
+  },
+  "gallery": [
+    { "src": "assets/images/new-project-hero.jpg", "caption": "대표 실행 화면 또는 프로파일러 캡처" }
+  ],
+  "cases": [
+    {
+      "title": "핵심 시스템 / 트러블슈팅 제목",
+      "problem": "Problem — 어떤 게임플레이·성능·구조 제약이 있었는가?",
+      "solution": "Solution & Trade-off — 어떤 대안을 비교하고 왜 이 구조를 택했는가?",
+      "metric": "Metric — 적용 전후 정량 수치 및 측정 환경."
+    }
+  ],
+  "codeLinks": [
+    { "label": "CoreSystem.cs (L10-50)", "url": "https://github.com/DuckBaee/YOUR-REPO/blob/main/Source/CoreSystem.cs#L10-L50" }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "shotgun-105min",
+    "projectId": "distoria",
+    "projectName": "디스토리아",
+    "date": "2025.09.19",
+    "title": "샷건 한 발을 다시 맞춘 오후 (1시간 45분 피드백 루프)",
+    "summary": "정기 빌드 테스트에서 '좌우 시야 흔들림 피로'와 '샷건 타격감 부족'을 동시에 받았을 때, 흔들림을 통째로 키우지 않고 SO 데이터 분리로 1시간 45분 만에 분리 해결한 기록.",
+    "problem": "아트 팀원이 14:14에 좌우 시야 흔들림 피로와 샷건 반동 약함을 함께 지적. 흔들림을 일괄 키우면 멀미가 악화되는 트레이드오프 상황.",
+    "action": "15:40에 Weapon_20001_RecoilData의 후퇴 킥(-0.1→-7.0)과 반감기(0.5→0.1)를 압축하고, 카메라 좌우 진동만 독립 축소해 15:59에 팀 공유 완료.",
+    "takeaway": "'타격감이 약하다'는 의견을 받으면 발사 순간 충격이 부족한지, 조준 복귀가 불편한지부터 분리 질문해야 손볼 파라미터가 정확해집니다.",
+    "codeLink": "https://github.com/DuckBaee/Distoria-Client/blob/629a505f5ae2b8217fe85b0458201657d5dc7c45/Source/Recoil/Recoil.cs#L94-L125"
+  },
+  {
+    "id": "hitmarker-footstep",
+    "projectId": "distoria",
+    "projectName": "디스토리아",
+    "date": "2025.09",
+    "title": "명중음이 없어서 발소리를 붙여봤습니다",
+    "summary": "피해 숫자 색만 바뀌던 전투에서 타격 확인감을 증명하기 위해 발소리를 임시 명중음으로 붙여 프로토타입을 들려주고 팀 작업으로 확장한 사례.",
+    "problem": "약점 명중 시 숫자 색상만 달라져 조준한 곳에서 맞았다는 즉각적인 청각·시각 반응이 부족했습니다.",
+    "action": "완성된 효과음을 기다리지 않고 발소리를 임시 명중음으로 붙여 체감 차이를 먼저 시연. 이후 일반/치명타 히트마커 기준을 맞추고 몬스터 피격음·처치음을 통합했습니다.",
+    "takeaway": "제안은 말보다 '명중 반응 하나만 바꾼 두 버전'을 직접 쏴보게 만드는 쪽이 팀 판단을 가장 빠르게 끌어냅니다.",
+    "codeLink": "https://github.com/DuckBaee/Distoria-Client"
+  },
+  {
+    "id": "sound-team-tools",
+    "projectId": "distoria",
+    "projectName": "디스토리아",
+    "date": "2025.08",
+    "title": "사운드팀에는 어떤 자료가 필요했을까",
+    "summary": "반복 입력 병목은 FMODBankImporter 에디터 도구로, 보스 공격음 타이밍은 실기 녹화 영상으로 대응하며 협업 병목을 유형별로 해결한 기록.",
+    "problem": "FMOD 뱅크가 갱신될 때마다 경로·GUID 수동 바인딩이 반복되고, 보스 공격음 제작 시 애니메이션 타이밍 확인이 어려웠습니다.",
+    "action": "FMODBankImporter로 1클릭 EventInfo SO 일괄 갱신을 구축하고, 보스 돌·점프 공격 애니메이션 타이밍을 당일 녹화해 공유했습니다.",
+    "takeaway": "협업 요청을 받으면 '반복 입력이면 도구, 타이밍 확인이면 실제 플레이 장면'으로 필요한 산출물을 먼저 구분합니다.",
+    "codeLink": "https://github.com/DuckBaee/Distoria-Client/blob/629a505f5ae2b8217fe85b0458201657d5dc7c45/Source/AudioPipeline/Editor/FMODBankImporter.cs#L17-L38"
+  },
+  {
+    "id": "rope-preparation",
+    "projectId": "dododoit",
+    "projectName": "두두두잇!",
+    "date": "2024.09.24",
+    "title": "달리는 게임인데, 로프 앞에서 마음의 준비를 하고 있었습니다",
+    "summary": "조준 부담과 SpringJoint 착지 편차를 과감히 버리고, 《서브웨이 서퍼》·《고군분투》의 리듬에 맞춘 원클릭 고정 반경 스윙으로 전환한 의사결정.",
+    "problem": "달리는 속도를 따라가며 마우스로 로프를 조준하는 부담이 크고, 진입 거리에 따라 착지 위치가 흔들려 레벨 설계가 불가능했습니다.",
+    "action": "OverlapSphere 자동 탐색 + 고정 반경 등속 회전으로 전환하고, 이후 코너 구간에서는 로컬 forward 내적 판정으로 확장했습니다.",
+    "takeaway": "물리 시뮬레이션이 장르 핵심 재미(리듬과 예측 가능성)를 해친다면 과감히 결정론적 규칙으로 전환해야 합니다.",
+    "codeLink": "https://github.com/DuckBaee/DoDoDoIt-Grappling/blob/3d8265d16dcb7ede1baae5de6f51b158994627f7/Evolution/RopeAction/02_Prototype02/PlayerGrapplingState.cs#L104-L147"
+  },
+  {
+    "id": "planner-7days",
+    "projectId": "dododoit",
+    "projectName": "두두두잇!",
+    "date": "2024.09.14",
+    "title": "기획자가 직접 만져본 첫 빌드 (7일 프로토타이핑)",
+    "summary": "코드 완성이 아니라 '기획자가 내일 바로 레벨 제작을 시작할 수 있는 환경'을 전달 목표로 삼아 7일 만에 제작 착수를 이끌어낸 사례.",
+    "problem": "기획자가 로프 수치를 조정하고 코스를 배치하려면 프로그래머의 빌드를 계속 기다려야 하는 병목이 예상되었습니다.",
+    "action": "9/7 첫 시연 → 9/12 수치 조절 UI 중간 빌드 → 9/14 제작 빌드·기본 작업 씬·알려진 버그·PDF 가이드 전달 → 9/15 기획팀 레벨 제작 착수.",
+    "takeaway": "테스트 빌드를 건넬 때는 '어느 씬을 열고, 무엇을 바꿔 보며, 어떤 문제가 이미 알려져 있는지'를 한 세트로 묶어 전달합니다.",
+    "codeLink": "https://github.com/DuckBaee/DoDoDoIt-Grappling"
+  },
+  {
+    "id": "ar-healer-rule",
+    "projectId": "ar-autobattler",
+    "projectName": "AR 오토배틀러",
+    "date": "2024.12",
+    "title": "전투는 자동이고, 아군은 손으로 던집니다",
+    "summary": "플레이어의 캡슐 투척 이후 납득 가능한 자동 전투를 만들기 위해, 절대 체력이 아닌 '체력 비율 + 동률 최단 거리' 2단계 힐러 규칙을 설계한 기록.",
+    "problem": "최대 체력이 다른 탱커(200)와 딜러(100)를 남은 절대 체력으로 비교하면 실제 더 위급한 아군을 놓치는 오판이 발생합니다.",
+    "action": "체력 비율 최저 1순위 + Mathf.Approximately 동률 시 최단 거리 2순위 규칙을 Custom Behavior Action으로 구현하고 Runtime Blackboard에 분리했습니다.",
+    "takeaway": "스펙이 다른 유닛을 비교하는 AI는 정규화 지표(비율)와 결정론적 동률 해소 규칙을 함께 설계해야 예측 가능합니다.",
+    "codeLink": "https://github.com/DuckBaee/AR-Autobattler/blob/4273b9074544dbd65891bfe600c30313c10748e4/Source/AI/Actions/FindAllyWithLowestHealthRatio.cs"
+  },
+  {
+    "id": "tcp-destination-meaning",
+    "projectId": "tcp-destination-sync",
+    "projectName": "TCP 이동 동기화",
+    "date": "2024.06",
+    "title": "나는 현재 위치를 보냈고, 상대는 목적지로 읽었습니다",
+    "summary": "0.5초 주기 현재 위치 송신과 NavMesh 목적지 해석의 의미 불일치를 발견해 클릭당 1회 목적지 송신으로 패킷을 95% 줄인 네트워크 개선기.",
+    "problem": "0.5초마다 보낸 현재 좌표를 상대 클라이언트가 SetDestination 목적지로 해석하면서 끊김과 불필요한 주기 패킷이 누적되었습니다.",
+    "action": "바닥 클릭 시 hit.point 1회 송신으로 의미를 통일하고, 서버 보관 좌표로 Late Join 초기 생성까지 일원화했습니다.",
+    "takeaway": "네트워크 동기화 설계는 패킷 주기보다 '송신자와 수신자가 같은 좌표 의미를 공유하는가'를 먼저 정의해야 합니다.",
+    "codeLink": "https://github.com/DuckBaee/TCP-Destination-Sync/blob/71633c342a6cfc51446c04505cae916ed7c139cc/Source/Client/NetworkManager.cs#L30-L35"
+  }
+]

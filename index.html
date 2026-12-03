@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한종훈 — 게임 클라이언트 프로그래머 포트폴리오</title>
+  <meta name="description" content="빠른 프로토타이핑과 책임 분리 아키텍처, 팀의 개발 환경 개선으로 손맛을 만드는 Unity / C# 게임 클라이언트 프로그래머 한종훈의 포트폴리오입니다." />
+  <meta property="og:title" content="한종훈 — Game Client Programmer Portfolio" />
+  <meta property="og:description" content="Unity 6 · C# · Gameplay · Architecture · Profiling — 디스토리아, 두두두잇!, AR 오토배틀러, TCP 이동 동기화, Unity Room Editor" />
+  <meta property="og:image" content="assets/images/distoria-hero.jpg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">한종훈</span>
+        <span class="brand-role">Game Client Programmer</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 섹션">
+        <a href="#projects">Projects</a>
+        <a href="#devlogs">Devlogs</a>
+        <a href="#profile">Profile</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="assets/pdf/HanJonghun_Resume.pdf" target="_blank" rel="noopener">이력서</a>
+        <a class="btn btn-sm btn-primary" href="assets/pdf/HanJonghun_Gameplay_Portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section (15s Hook) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow">UNITY 6 · C# · GAMEPLAY &amp; ARCHITECTURE</p>
+          <h1 class="hero-title" id="hero-name">한종훈</h1>
+          <p class="hero-tagline" id="hero-tagline"></p>
+          <div class="pill-row" id="hero-badges"></div>
+
+          <div class="metric-grid" id="hero-metrics"></div>
+
+          <div class="cta-row" id="hero-ctas"></div>
+          <p class="contact-line" id="hero-contact"></p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-showcase-main" id="hero-main-shot" role="button" tabindex="0" aria-label="디스토리아 상세 보기">
+            <img src="assets/images/distoria-hero.jpg" alt="디스토리아 실제 인게임 화면" />
+            <div class="shot-overlay">
+              <span class="shot-badge">FEATURED · 스토브 정식 출시</span>
+              <span class="shot-caption">디스토리아 (16인 팀 · 클라/PM) — 상세 보기 →</span>
+            </div>
+          </div>
+          <div class="hero-showcase-sub">
+            <div class="hero-sub-card" data-open-project="dododoit" role="button" tabindex="0">
+              <img src="assets/images/dododoit-hero.jpg" alt="두두두잇! 인게임 화면" />
+              <div class="shot-overlay-sm">두두두잇! · 3D 로프 러닝</div>
+            </div>
+            <div class="hero-sub-card" data-open-project="ar-autobattler" role="button" tabindex="0">
+              <img src="assets/images/ar-placement.jpg" alt="AR 오토배틀러 인게임 화면" />
+              <div class="shot-overlay-sm">AR 오토배틀러 · 모바일 AR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">PROJECTS · DATA-DRIVEN PORTFOLIO</p>
+            <h2 class="section-title">프로젝트 아키텍처 및 핵심 성과</h2>
+            <p class="section-desc">카드를 클릭하면 문제 정의(Problem) · 해결 설계(Solution) · 정량/검증 결과(Metric)와 GitHub 라인 단위 코드 링크를 바로 확인할 수 있습니다.</p>
+          </div>
+          <div class="search-wrap">
+            <input type="search" id="project-search" placeholder="기술 스택·키워드 검색 (예: FMOD, URP, AI, SQLite)" aria-label="프로젝트 검색" />
+          </div>
+        </div>
+
+        <div class="filter-bar" id="project-filters" role="tablist" aria-label="프로젝트 카테고리 필터"></div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Devlogs Section -->
+    <section class="section section-alt" id="devlogs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">DEVLOGS · ENGINEERING DECISIONS</p>
+            <h2 class="section-title">플레이하면서 바꾼 것들</h2>
+            <p class="section-desc">직접 플레이하거나 팀원의 빌드 피드백을 바탕으로 처음 구현한 구조를 바꾼 핵심 의사결정 기록입니다.</p>
+          </div>
+        </div>
+        <div class="filter-bar" id="devlog-filters"></div>
+        <div class="devlog-list" id="devlog-list"></div>
+      </div>
+    </section>
+
+    <!-- Profile, Strengths & Stack Section -->
+    <section class="section" id="profile">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">PROFILE · CAPABILITIES &amp; TRACK RECORD</p>
+            <h2 class="section-title">개발 강점 · 이력 · 기술 스택</h2>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-left">
+            <div class="panel">
+              <h3 class="panel-title">함께 일할 때 발휘하는 5가지 개발 강점</h3>
+              <div class="strength-list" id="strength-list"></div>
+            </div>
+          </div>
+
+          <div class="profile-right">
+            <div class="panel">
+              <h3 class="panel-title">출시 및 전시 경험</h3>
+              <div class="timeline-list" id="milestone-list"></div>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">학력</h3>
+              <div class="timeline-list" id="education-list"></div>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">핵심 기술 스택</h3>
+              <div class="stack-groups" id="stack-groups"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>한종훈 · Game Client Programmer (Unity / C#)</strong>
+        <p class="footer-sub">010-3436-7072 · duckbaee23@gmail.com</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/DuckBaee" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://github.com/DuckBaee/Portfolio" target="_blank" rel="noopener">Portfolio Repo ↗</a>
+        <a href="assets/pdf/HanJonghun_Gameplay_Portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF ↗</a>
+        <a href="assets/pdf/HanJonghun_Resume.pdf" target="_blank" rel="noopener">이력서 PDF ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div>
+          <div class="modal-meta" id="modal-meta"></div>
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-subtitle" id="modal-subtitle"></p>
+        </div>
+        <button class="modal-close" id="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="확대 닫기">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

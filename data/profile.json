@@ -1,0 +1,116 @@
+{
+  "name": "한종훈",
+  "nameEn": "Jonghun Han",
+  "role": "Game Client Programmer",
+  "stackHeadline": "UNITY 6 · C# · GAMEPLAY & ARCHITECTURE",
+  "tagline": "빠른 프로토타이핑과 책임 분리 아키텍처, 팀의 개발 환경 개선으로 손맛을 만드는 게임플레이 프로그래머",
+  "summary": "이동·사격·카메라·AI·네트워크·에디터 툴까지 실제 플레이 가능한 실물로 문제를 검증하고, 프로파일링과 구조 분리로 팀의 완성도를 끌어올립니다.",
+  "contact": {
+    "email": "duckbaee23@gmail.com",
+    "phone": "010-3436-7072",
+    "github": "https://github.com/DuckBaee",
+    "portfolioWeb": "https://duckbaee.github.io/Portfolio",
+    "portfolioPdf": "assets/pdf/HanJonghun_Gameplay_Portfolio.pdf",
+    "resumePdf": "assets/pdf/HanJonghun_Resume.pdf",
+    "stove": "https://store.onstove.com/games/102916",
+    "featuredVideo": "https://www.youtube.com/watch?v=C_0VMI0NAVs"
+  },
+  "badges": [
+    "빠른 프로토타이핑",
+    "피드백 즉시 반영",
+    "팀 개발 환경 개선",
+    "책임 분리 아키텍처",
+    "손맛·조작감 설계"
+  ],
+  "heroMetrics": [
+    {
+      "value": "1시간 45분",
+      "label": "샷건 반동 피드백 → 팀 공유",
+      "detail": "디스토리아 정기 빌드 (SO 데이터 분리 기반)"
+    },
+    {
+      "value": "7일",
+      "label": "로프 첫 시연 → 제작용 빌드 전달",
+      "detail": "두두두잇! (익일 기획팀 레벨 제작 착수)"
+    },
+    {
+      "value": "-67.5%",
+      "label": "Draw Call 13.5k → 4.4k",
+      "detail": "Frame Time -62.3% · Shadow -75.2% (Unity 6 실측)"
+    }
+  ],
+  "strengths": [
+    {
+      "num": "01",
+      "title": "빠른 프로토타이핑",
+      "en": "Rapid Prototyping",
+      "desc": "디스토리아 이동 빌드 약 2주 공유 / 두두두잇! 첫 시연 7일 만에 기획자 제작용 빌드·씬·가이드 전달"
+    },
+    {
+      "num": "02",
+      "title": "즉각적 피드백 반영",
+      "en": "Feedback Loop",
+      "desc": "샷건 반동 피드백→수정 커밋→공유 1시간 45분 / 코너 로프 방향 기획 문의 당일(10시간) 수정 반영"
+    },
+    {
+      "num": "03",
+      "title": "팀 개발 환경 개선",
+      "en": "Dev Environment",
+      "desc": "FMOD 에디터 임포터·풀 연동 동적 치트 GUI·기획용 기본 씬/프리팹 키트·AI 협업 룸 에디터 구축"
+    },
+    {
+      "num": "04",
+      "title": "책임 분리 아키텍처",
+      "en": "System Architecture",
+      "desc": "KCC 상시물리·액션 분리, Flag-Dictionary 카메라, 5단 Additive 씬, ISaver/ILoader 3계층 세이브 설계"
+    },
+    {
+      "num": "05",
+      "title": "손맛 중심 게임플레이",
+      "en": "Game Sense",
+      "desc": "레퍼런스 분석 기반 KICK+스프링 반동·코요테 타임(0.2초)·고정 반경 스윙·3단계 피벗 독립 복원"
+    }
+  ],
+  "education": [
+    {
+      "school": "청강문화산업대학교",
+      "major": "차세대게임컨텐츠학과",
+      "period": "2026.03 – 현재 (재학)"
+    },
+    {
+      "school": "청강문화산업대학교",
+      "major": "게임컨텐츠학과",
+      "period": "2020.03 – 2026.02 (졸업)"
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2026.05",
+      "title": "PlayX4 B2B 부문 전시",
+      "detail": "디스토리아 · 전시 빌드 대응 및 관람객 튜토리얼 개선"
+    },
+    {
+      "date": "2025.11",
+      "title": "네오위즈 크로니클 졸업작품 전시 & 스토브 정식 출시",
+      "detail": "디스토리아 · 16인 팀 클라이언트 프로그래머 / PM"
+    }
+  ],
+  "techStack": [
+    {
+      "group": "Engine & Language",
+      "items": ["Unity 6", "C#", "URP", "UI Toolkit", "Kinematic Character Controller (KCC)"]
+    },
+    {
+      "group": "Gameplay & AI",
+      "items": ["Cinemachine", "Unity Behavior", "NavMesh", "AR Foundation", "State Pattern"]
+    },
+    {
+      "group": "Audio, Network & Data",
+      "items": ["FMOD Studio", "C# SocketAsyncEventArgs (TCP)", "SQLite", "ScriptableObject", "JSON"]
+    },
+    {
+      "group": "Profiling & Workflow",
+      "items": ["Unity 6 Profiler", "Occlusion Culling", "Baked Lightmap", "Git / GitHub", "AI-Assisted Tooling"]
+    }
+  ]
+}
